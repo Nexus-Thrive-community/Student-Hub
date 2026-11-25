@@ -8,6 +8,7 @@
   <body>
     <!--the whole dashboard content-->
     <div class="dashboard-content">
+
       <!--the sidebar content-->
       <aside class="sidebar"></aside>
       <!--the main content of the dashboard-->
@@ -33,13 +34,113 @@
             </span>
           </div>
         </section>
-        <section class="stat-section"></section>
+
+        <section class="stat-section">
+          <article class="stat-card">
+            <span class="stat-icon" aria-hidden="true">⏰</span>
+            <h3>Total Tasks</h3>
+            <p class="stat-number">5</p>
+            <p class="stat-desciption">
+               All assignments
+            </p>
+          </article>
+
+           <article class="stat-card">
+            <span class="stat-icon" aria-hidden="true">✅</span>
+            <h3>completed </h3>
+            <p class="stat-number">2</p>
+            <p class="stat-desciption">40% completion rate
+            </p>
+           </article>
+
+           <article class="stat-card">
+            <span class="stat-icon" aria-hidden="true">⏳</span>
+            <h3>pending</h3>
+            <p class="stat-number">3</p>
+            <p class="stat-desciption">keep the momentum.</p>
+           </article>
+
+           <article class="stat-card">
+            <span class="stat-icon" aria-hidden="true">📚</span>
+            <h3>Total Courses</h3>
+            <p class="stat-number">4</p>
+            <p class="stat-desciption">This semester </p>
+           </article>
+        </section>
+
         <!--dashboard main grids-->
         <div class="dashboard-grid">
           <!--this is the upcoming deadlines section-->
-          <section class="deadlines"></section>
+          <section class="deadlines">
+            <article class="deadline-title">
+              <h2>Upcoming deadlines</h2>
+              <p>Your most important tasks,ordered by due date.</p>
+              <span class="deadline-viewall">
+                <!--i am not sure about the reference of the link-->
+                <a href="#my-tasks"> View all &rarr;</a>
+              </span>
+            </article>
+            <article class="deadline-cards">
+              <span class="date">
+                <strong>18</strong>
+                <p>NOV</p>
+              </span>
+              <div class="deadline-title">
+                <h2>Database assignment</h2>
+                <P>Database Systems</P>
+              </div>
+              <span class="priority">
+                <p>High</p>
+              </span>
+            </article>
+
+            <article class="deadline-cards">
+              <span class="date">
+                <strong>19</strong>
+                <p>NOV</p>
+              </span>
+              <div class="deadline-title">
+                <h2>Statistics Project</h2>
+                <P>Statistics for Management</P>
+              </div>
+              <span class="priority">
+                <p>High</p>
+              </span>
+            </article>
+            <article class="deadline-cards">
+              <span class="date">
+                <strong>21</strong>
+                <p>NOV</p>
+              </span>
+              <div class="deadline-title">
+                <h2>Chapter 4 Reading</h2>
+                <P>Operating System</P>
+              </div>
+              <span class="priority">
+                <p>Medium</p>
+              </span>
+            </article>
+          </section>
+
           <!--this is task completion section-->
-          <section class="completion"></section>
+          <section class="completion">
+            <h2>Task completion</h2>
+            <p>Across all your courses</p>
+            <span class="task-percent">
+              📈 12%
+            </span>
+             <div class="progress-circle">
+               <span class="progress-value">40%</span>
+             </div>
+             <hr>
+             <span> Completed 2</span> 
+             <span>Remaining 3</span>
+             <span class="weekly">
+              <h4>weekly goal</h4>
+              <p>complete 2 more tasks to reach your goal.</p>
+             </span>
+
+          </section>
           <!--this is today's schedule section-->
           <section class="today"></section>
           <!--recent activity -->
