@@ -3,148 +3,326 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/dashboard.css" />
     <title>StudentHub | Dashboard</title>
   </head>
   <body>
-    <!--the whole dashboard content-->
     <div class="dashboard-content">
+      <!-- Sidebar navigation -->
+      <aside class="sidebar" aria-label="Primary sidebar">
+        <div class="sidebar-header">
+          <a href="#dashboard" class="brand-logo">
+            <span class="brand-icon" aria-hidden="true">✏️</span>
+            <span class="brand-name">StudentHub</span>
+          </a>
+          <button
+            type="button"
+            class="sidebar-toggle"
+            aria-label="Toggle sidebar navigation"
+          >
+            ☰
+          </button>
+        </div>
 
-      <!--the sidebar content-->
-      <aside class="sidebar"></aside>
-      <!--the main content of the dashboard-->
+        <nav class="sidebar-nav" aria-label="Workspace navigation">
+          <p class="nav-section-label">WORKSPACE</p>
+          <ul class="nav-list">
+            <li class="nav-item active">
+              <a href="#dashboard" aria-current="page">
+                <span class="nav-icon" aria-hidden="true">⊞</span>
+                <span>Dashboard</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#my-tasks">
+                <span class="nav-icon" aria-hidden="true">☰</span>
+                <span>My Tasks</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#my-courses">
+                <span class="nav-icon" aria-hidden="true">🎓</span>
+                <span>My Courses</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#study-planner">
+                <span class="nav-icon" aria-hidden="true">📅</span>
+                <span>Study Planner</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#focus-timer">
+                <span class="nav-icon" aria-hidden="true">⏱️</span>
+                <span>Focus Timer</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#progress">
+                <span class="nav-icon" aria-hidden="true">📊</span>
+                <span>Progress</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#learning-resources">
+                <span class="nav-icon" aria-hidden="true">📱</span>
+                <span>Learning Resources</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#profile">
+                <span class="nav-icon" aria-hidden="true">👤</span>
+                <span>Profile</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+          <a href="#profile" class="user-profile-link">
+            <span class="user-avatar" aria-hidden="true">AM</span>
+            <span class="user-info">
+              <span class="user-name">Alex Morgan</span>
+              <span class="user-role">Student account</span>
+            </span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main content of the dashboard -->
       <main class="main-dashboard">
-        <header class="topbar"></header>
-        <!--this is welcome section-->
-        <section class="welcome">
-          <!--the left side-->
+        <header class="topbar">
+          <div class="topbar-title-group">
+            <p class="workspace-label">STUDENT WORKSPACE</p>
+            <h2 class="page-title">Dashboard</h2>
+          </div>
+
+          <div class="topbar-actions">
+            <button type="button" class="icon-button" aria-label="Toggle theme">
+              🌙
+            </button>
+            <button
+              type="button"
+              class="icon-button"
+              aria-label="View notifications"
+            >
+              🔔
+            </button>
+            <div class="topbar-user">
+              <span class="user-avatar" aria-hidden="true">AM</span>
+              <span class="topbar-user-text">
+                <span class="user-name">Alex</span>
+                <span class="user-role">Student</span>
+              </span>
+              <button
+                type="button"
+                class="user-menu-button"
+                aria-label="Account options"
+              >
+                ⌄
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Welcome section -->
+        <section class="welcome" aria-labelledby="welcome-heading">
           <div class="welcome-text">
-            <span class="date">Tuesday, November 24</span>
-            <h1>Good morning, Alex!</h1>
+            <time class="date" datetime="2026-11-26"
+              >THURSDAY, NOVEMBER 26</time
+            >
+            <h1 id="welcome-heading">Good morning, Alex!</h1>
             <p>
               You're building great momentum. Here's a clear look at what needs
               your attention today.
             </p>
           </div>
 
-          <!--the right side and weekly goals-->
           <div class="weekly">
-            <span>
-              <p>weekly goal</p>
-              <p>82% in track.</p>
-            </span>
+            <p class="weekly-label">Weekly goal</p>
+            <p class="weekly-status">82% on track</p>
           </div>
         </section>
 
-        <section class="stat-section">
+        <!-- Statistics cards -->
+        <section class="stat-section" aria-label="Overview statistics">
           <article class="stat-card">
-            <span class="stat-icon" aria-hidden="true">⏰</span>
-            <h3>Total Tasks</h3>
+            <span class="stat-icon" aria-hidden="true">📋</span>
+            <h3 class="stat-title">Total tasks</h3>
             <p class="stat-number">5</p>
-            <p class="stat-desciption">
-               All assignments
-            </p>
+            <p class="stat-description">All assignments</p>
           </article>
 
-           <article class="stat-card">
-            <span class="stat-icon" aria-hidden="true">✅</span>
-            <h3>completed </h3>
+          <article class="stat-card">
+            <span class="stat-icon" aria-hidden="true">✓</span>
+            <h3 class="stat-title">Completed</h3>
             <p class="stat-number">2</p>
-            <p class="stat-desciption">40% completion rate
-            </p>
-           </article>
+            <p class="stat-description">40% completion rate</p>
+          </article>
 
-           <article class="stat-card">
-            <span class="stat-icon" aria-hidden="true">⏳</span>
-            <h3>pending</h3>
+          <article class="stat-card">
+            <span class="stat-icon" aria-hidden="true">🕒</span>
+            <h3 class="stat-title">Pending</h3>
             <p class="stat-number">3</p>
-            <p class="stat-desciption">keep the momentum.</p>
-           </article>
+            <p class="stat-description">Keep the momentum</p>
+          </article>
 
-           <article class="stat-card">
-            <span class="stat-icon" aria-hidden="true">📚</span>
-            <h3>Total Courses</h3>
+          <article class="stat-card">
+            <span class="stat-icon" aria-hidden="true">🎓</span>
+            <h3 class="stat-title">Total courses</h3>
             <p class="stat-number">4</p>
-            <p class="stat-desciption">This semester </p>
-           </article>
+            <p class="stat-description">This semester</p>
+          </article>
         </section>
 
-        <!--dashboard main grids-->
+        <!-- Dashboard main grids -->
         <div class="dashboard-grid">
-          <!--this is the upcoming deadlines section-->
-          <section class="deadlines">
-            <article class="deadline-title">
-              <h2>Upcoming deadlines</h2>
-              <p>Your most important tasks,ordered by due date.</p>
-              <span class="deadline-viewall">
-                <!--i am not sure about the reference of the link-->
-                <a href="#my-tasks"> View all &rarr;</a>
-              </span>
-            </article>
-            <article class="deadline-cards">
-              <span class="date">
-                <strong>18</strong>
-                <p>NOV</p>
-              </span>
-              <div class="deadline-title">
-                <h2>Database assignment</h2>
-                <P>Database Systems</P>
+          <!-- Upcoming deadlines section -->
+          <section class="deadlines" aria-labelledby="deadlines-heading">
+            <div class="section-header">
+              <div>
+                <h2 id="deadlines-heading">Upcoming deadlines</h2>
+                <p>Your most important tasks, ordered by due date.</p>
               </div>
-              <span class="priority">
-                <p>High</p>
-              </span>
+              <a href="#my-tasks" class="section-link">View all &rarr;</a>
+            </div>
+
+            <article class="deadline-cards">
+              <time class="date" datetime="2026-11-27">
+                <strong>27</strong>
+                <span>NOV</span>
+              </time>
+              <div class="deadline-info">
+                <h3 class="deadline-title">Research proposal outline</h3>
+                <p class="deadline-course">Research Methods</p>
+              </div>
+              <span class="priority priority-high">High</span>
             </article>
 
             <article class="deadline-cards">
-              <span class="date">
-                <strong>19</strong>
-                <p>NOV</p>
-              </span>
-              <div class="deadline-title">
-                <h2>Statistics Project</h2>
-                <P>Statistics for Management</P>
+              <time class="date" datetime="2026-11-28">
+                <strong>28</strong>
+                <span>NOV</span>
+              </time>
+              <div class="deadline-info">
+                <h3 class="deadline-title">Calculus problem set</h3>
+                <p class="deadline-course">Calculus II</p>
               </div>
-              <span class="priority">
-                <p>High</p>
-              </span>
+              <span class="priority priority-high">High</span>
             </article>
+
             <article class="deadline-cards">
-              <span class="date">
-                <strong>21</strong>
-                <p>NOV</p>
-              </span>
-              <div class="deadline-title">
-                <h2>Chapter 4 Reading</h2>
-                <P>Operating System</P>
+              <time class="date" datetime="2026-11-30">
+                <strong>30</strong>
+                <span>NOV</span>
+              </time>
+              <div class="deadline-info">
+                <h3 class="deadline-title">Read design systems chapter</h3>
+                <p class="deadline-course">Interaction Design</p>
               </div>
-              <span class="priority">
-                <p>Medium</p>
-              </span>
+              <span class="priority priority-medium">Medium</span>
             </article>
           </section>
 
-          <!--this is task completion section-->
-          <section class="completion">
-            <h2>Task completion</h2>
-            <p>Across all your courses</p>
-            <span class="task-percent">
-              📈 12%
-            </span>
-             <div class="progress-circle">
-               <span class="progress-value">40%</span>
-             </div>
-             <hr>
-             <span> Completed 2</span> 
-             <span>Remaining 3</span>
-             <span class="weekly">
-              <h4>weekly goal</h4>
-              <p>complete 2 more tasks to reach your goal.</p>
-             </span>
+          <!-- Task completion section -->
+          <section class="completion" aria-labelledby="completion-heading">
+            <div class="completion-header">
+              <div>
+                <h2 id="completion-heading">Task completion</h2>
+                <p>Across all your courses</p>
+              </div>
+              <span class="task-percent">📈 12%</span>
+            </div>
 
+            <div class="progress-circle" role="img" aria-label="40% completed">
+              <span class="progress-value">40%</span>
+              <span class="progress-label">completed</span>
+            </div>
+
+            <div class="completion-breakdown">
+              <span class="completed-count">Completed <strong>2</strong></span>
+              <span class="remaining-count">Remaining <strong>3</strong></span>
+            </div>
+
+            <div class="weekly">
+              <h3 class="weekly-title">Weekly goal</h3>
+              <p>Complete 2 more tasks to reach your goal.</p>
+            </div>
           </section>
-          <!--this is today's schedule section-->
-          <section class="today"></section>
-          <!--recent activity -->
-          <section class="recent"></section>
+
+          <!-- Today's study schedule section -->
+          <section class="today" aria-labelledby="schedule-heading">
+            <div class="section-header">
+              <div>
+                <h2 id="schedule-heading">Today's study schedule</h2>
+                <p>2 focused sessions planned</p>
+              </div>
+              <a href="#study-planner" class="section-link"
+                >Open planner &rarr;</a
+              >
+            </div>
+
+            <article class="schedule-item">
+              <time class="schedule-time" datetime="2026-11-26T10:00">
+                10:00 AM
+              </time>
+              <div class="schedule-details">
+                <h3>Calculus practice</h3>
+                <p>Calculus II</p>
+              </div>
+              <span class="schedule-duration">75 min</span>
+            </article>
+
+            <article class="schedule-item">
+              <time class="schedule-time" datetime="2026-11-26T15:00">
+                3:00 PM
+              </time>
+              <div class="schedule-details">
+                <h3>Research deep work</h3>
+                <p>Research Methods</p>
+              </div>
+              <span class="schedule-duration">90 min</span>
+            </article>
+          </section>
+
+          <!-- Recent activity section -->
+          <section class="recent" aria-labelledby="recent-heading">
+            <div class="section-header">
+              <div>
+                <h2 id="recent-heading">Recent activity</h2>
+                <p>Your latest progress</p>
+              </div>
+            </div>
+
+            <ul class="activity-list">
+              <li class="activity-item">
+                <span class="activity-icon" aria-hidden="true">✓</span>
+                <div class="activity-details">
+                  <h3>Completed a task</h3>
+                  <p>Data structures quiz</p>
+                </div>
+                <span class="activity-time">2h</span>
+              </li>
+
+              <li class="activity-item">
+                <span class="activity-icon" aria-hidden="true">🕒</span>
+                <div class="activity-details">
+                  <h3>Finished a focus session</h3>
+                  <p>45 minutes · Calculus II</p>
+                </div>
+                <span class="activity-time">Yesterday</span>
+              </li>
+
+              <li class="activity-item">
+                <span class="activity-icon" aria-hidden="true">🎓</span>
+                <div class="activity-details">
+                  <h3>Updated course progress</h3>
+                  <p>Research Methods</p>
+                </div>
+                <span class="activity-time">Mon</span>
+              </li>
+            </ul>
+          </section>
         </div>
       </main>
     </div>
