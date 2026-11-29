@@ -1,0 +1,671 @@
+/* =====================================================
+   STUDENTHUB - STUDY PLANNER
+   Owner: Eyerusalem
+   All styles are scoped under .planner-page
+===================================================== */
+
+.planner-page {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+}
+
+.planner-page .page-content {
+    min-width: 0;
+    padding: var(--space-6);
+}
+
+/* =====================================================
+   PAGE HEADER
+===================================================== */
+
+.planner-page .planner-topbar {
+    padding: var(--space-5);
+    margin-bottom: var(--space-8);
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+}
+
+.planner-page .workspace-label {
+    color: var(--muted);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 1.5px;
+}
+
+.planner-page .planner-topbar h2 {
+    margin-top: var(--space-1);
+    font-family: var(--font-heading);
+    font-size: var(--font-size-xl);
+}
+
+/* =====================================================
+   INTRODUCTION
+===================================================== */
+
+.planner-page .planner-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-8);
+}
+
+.planner-page .section-label {
+    margin-bottom: var(--space-2);
+    color: var(--primary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 1.5px;
+}
+
+.planner-page .planner-intro h1 {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-display);
+    font-weight: var(--font-weight-extrabold);
+}
+
+.planner-page .intro-description {
+    margin-top: var(--space-2);
+    color: var(--muted);
+    font-size: var(--font-size-lg);
+}
+
+.planner-page .btn {
+    min-height: var(--button-height);
+}
+
+/* =====================================================
+   COMMON CARD STYLE
+===================================================== */
+
+.planner-page .planner-card {
+    padding: var(--space-6);
+    margin-bottom: var(--space-6);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+}
+
+/* =====================================================
+   FORM SECTION
+===================================================== */
+
+.planner-page .form-section[hidden] {
+    display: none;
+}
+
+.planner-page .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-5);
+}
+
+.planner-page .section-heading h2 {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-xl);
+}
+
+.planner-page .close-form-btn {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-round);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: var(--font-size-2xl);
+    cursor: pointer;
+}
+
+.planner-page #session-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.planner-page .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+}
+
+.planner-page .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+}
+
+.planner-page .form-group label {
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-base);
+}
+
+.planner-page .form-group input,
+.planner-page .form-group select {
+    width: 100%;
+    min-height: var(--button-height);
+    padding: var(--space-3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+}
+
+.planner-page .form-group input:focus,
+.planner-page .form-group select:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.planner-page .error-message {
+    color: var(--course-color-4);
+    font-size: var(--font-size-sm);
+}
+.planner-page #course-hint {
+    color: var(--muted);
+    font-size: var(--font-size-base);
+}
+
+.planner-page #course-hint[hidden] {
+    display: none;
+}
+
+/* =====================================================
+   CALENDAR SECTION
+===================================================== */
+
+.planner-page .calendar-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+}
+
+.planner-page .calendar-heading h2 {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-xl);
+}
+
+.planner-page #week-range {
+    margin-top: var(--space-1);
+    color: var(--muted);
+    font-size: var(--font-size-base);
+}
+
+.planner-page .calendar-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.planner-page .calendar-controls button {
+    min-width: 38px;
+    min-height: 36px;
+    padding: var(--space-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    font-family: var(--font-body);
+}
+
+.planner-page .calendar-controls button:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+.planner-page .calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: var(--space-2);
+}
+
+.planner-page .calendar-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-width: 0;
+    min-height: 90px;
+    padding: var(--space-2);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    background: var(--surface-2);
+    color: var(--text);
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.planner-page .calendar-day:hover {
+    background: var(--primary-soft);
+}
+
+.planner-page .calendar-day.selected {
+    background: var(--primary);
+    color: white;
+}
+
+.planner-page .calendar-day.today:not(.selected) {
+    border-color: var(--primary);
+}
+
+.planner-page .day-name {
+    color: var(--muted);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+}
+
+.planner-page .calendar-day.selected .day-name {
+    color: white;
+}
+
+.planner-page .day-number {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+}
+
+.planner-page .day-indicator {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-round);
+    background: var(--teal);
+}
+
+.planner-page .calendar-day.selected .day-indicator {
+    background: white;
+}
+
+.planner-page .day-indicator.empty {
+    visibility: hidden;
+}
+
+/* =====================================================
+   WEEKLY SUMMARY
+===================================================== */
+
+.planner-page .weekly-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-top: var(--space-5);
+    margin-top: var(--space-5);
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: var(--font-size-base);
+}
+
+.planner-page .weekly-summary strong {
+    color: var(--primary);
+}
+
+/* =====================================================
+   DAILY PLAN
+===================================================== */
+
+.planner-page .daily-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+}
+
+.planner-page .daily-heading h2 {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-xl);
+}
+
+.planner-page .add-icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: var(--radius-round);
+    background: var(--primary);
+    color: white;
+    font-size: var(--font-size-2xl);
+    cursor: pointer;
+}
+
+.planner-page .add-icon-btn:hover {
+    background: var(--primary-2);
+}
+/* =====================================================
+   SESSION LIST
+===================================================== */
+
+.planner-page .session-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.planner-page .session-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--primary);
+    border-radius: var(--radius-md);
+    background: var(--surface-2);
+}
+
+.planner-page .session-details {
+    min-width: 0;
+    flex: 1;
+}
+
+.planner-page .session-course {
+    margin-bottom: var(--space-1);
+    font-family: var(--font-heading);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    overflow-wrap: anywhere;
+}
+
+.planner-page .session-topic {
+    margin-bottom: var(--space-2);
+    color: var(--muted);
+    font-size: var(--font-size-base);
+    overflow-wrap: anywhere;
+}
+
+.planner-page .session-time {
+    color: var(--primary);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+}
+
+.planner-page .session-date {
+    margin-top: var(--space-1);
+    color: var(--muted);
+    font-size: var(--font-size-sm);
+}
+
+.planner-page .delete-session-btn {
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--course-color-4);
+    font-size: var(--font-size-base);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.planner-page .delete-session-btn:hover {
+    background: var(--primary-soft);
+}
+
+/* =====================================================
+   EMPTY MESSAGE
+===================================================== */
+
+.planner-page .empty-message {
+    padding: var(--space-8);
+    color: var(--muted);
+    text-align: center;
+    font-size: var(--font-size-base);
+    border: 1px dashed var(--line);
+    border-radius: var(--radius-md);
+}
+
+.planner-page .empty-message[hidden] {
+    display: none;
+}
+
+/* =====================================================
+   ALL SESSIONS
+===================================================== */
+
+.planner-page .all-sessions-section summary {
+    color: var(--text);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+}
+
+.planner-page .all-sessions-section .session-list {
+    margin-top: var(--space-4);
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 767px) {
+
+    .planner-page .page-content {
+        padding: var(--space-3);
+        padding-bottom: var(--space-12);
+    }
+
+    .planner-page .planner-intro {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .planner-page .planner-intro h1 {
+        font-size: var(--font-size-2xl);
+    }
+
+    .planner-page .planner-card {
+        padding: var(--space-4);
+    }
+
+    .planner-page .calendar-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .planner-page .calendar-controls {
+        width: 100%;
+    }
+
+    .planner-page .calendar-controls button:nth-child(2) {
+        flex: 1;
+    }
+
+    .planner-page .calendar-days {
+        gap: var(--space-1);
+    }
+
+    .planner-page .calendar-day {
+        min-height: 72px;
+        padding: var(--space-1);
+    }
+
+    .planner-page .day-name {
+        font-size: var(--font-size-xs);
+    }
+
+    .planner-page .day-number {
+        font-size: var(--font-size-lg);
+    }
+
+    .planner-page .weekly-summary {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .planner-page .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .planner-page .session-item {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .planner-page .calendar-day {
+        min-height: 62px;
+    }
+
+    .planner-page .day-name {
+        font-size: var(--font-size-2xs);
+    }
+
+    .planner-page .day-number {
+        font-size: var(--font-size-base);
+    }
+    .planner-page .delete-session-btn {
+        padding: var(--space-1);
+        font-size: var(--font-size-xs);
+    }
+/* =========================================
+   TOP HEADER ACTIONS
+========================================= */
+}
+
+/* =========================================
+   TOP HEADER ACTIONS
+========================================= */
+
+.planner-page .planner-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.planner-page .header-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.planner-page .header-icon-btn {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    color: var(--text);
+    font-size: var(--font-size-xl);
+    cursor: pointer;
+}
+
+.planner-page .header-icon-btn:hover {
+    background: var(--surface-2);
+}
+
+.planner-page .notification-dot {
+    position: absolute;
+    top: 8px;
+    right: 9px;
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-round);
+    background: var(--primary);
+}
+
+.planner-page .profile-wrapper {
+    position: relative;
+}
+
+.planner-page .profile-button {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 5px 10px 5px 5px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+}
+
+.planner-page .profile-avatar {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-round);
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: var(--font-weight-bold);
+}
+
+.planner-page .profile-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+}
+
+.planner-page .profile-info strong {
+    font-size: var(--font-size-sm);
+}
+
+.planner-page .profile-info small {
+    color: var(--muted);
+    font-size: var(--font-size-xs);
+}
+
+.planner-page .profile-arrow {
+    margin-left: var(--space-2);
+    color: var(--muted);
+}
+
+.planner-page .profile-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 20;
+    min-width: 180px;
+    padding: var(--space-4);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-card);
+    color: var(--text);
+}
+
+.planner-page .profile-dropdown p {
+    font-weight: var(--font-weight-bold);
+}
+
+.planner-page .profile-dropdown span {
+    color: var(--muted);
+    font-size: var(--font-size-xs);
+}
+
+/* RESPONSIVE HEADER */
+
+@media (max-width: 600px) {
+
+    .planner-page .profile-info,
+    .planner-page .profile-arrow {
+        display: none;
+    }
+
+    .planner-page .header-actions {
+        gap: var(--space-2);
+    }
+
+    .planner-page .header-icon-btn {
+        width: 36px;
+        height: 36px;
+    }
+
+}

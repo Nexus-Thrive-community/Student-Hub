@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Planner | StudentHub</title>
+
+    <link rel="stylesheet" href="../css/base/reset.css">
+    <link rel="stylesheet" href="../css/base/variables.css">
+    <link rel="stylesheet" href="../css/shared/buttons.css">
+    <link rel="stylesheet" href="../css/shared/cards.css">
+    <link rel="stylesheet" href="../css/shared/forms.css">
+    <link rel="stylesheet" href="../css/shared/navbar.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/planner.css">
+    <link rel="stylesheet" href="../css/shared/responsive.css">
+
+    <script type="module" src="../js/planner.js"></script>
+</head>
+
+<body class="planner-page">
+
+<div class="app-shell">
+
+    <aside class="sidebar" id="navbar"></aside>
+
+    <main class="page-content">
+
+        <!-- Page heading -->
+        <header class="planner-topbar">
+            <div>
+                <p class="workspace-label">STUDENT WORKSPACE</p>
+                <h2>Study Planner</h2>
+            </div>
+<div class="header-actions">
+
+    <!-- Dark mode -->
+    <button type="button"
+            class="header-icon-btn"
+            id="theme-toggle"
+            aria-label="Toggle dark mode"
+            title="Toggle dark mode">
+        <span id="theme-icon">☾</span>
+    </button>
+
+    <!-- Notifications -->
+    <button type="button"
+            class="header-icon-btn notification-btn"
+            id="notification-btn"
+            aria-label="Notifications"
+            title="Notifications">
+        ♧
+        <span class="notification-dot"></span>
+    </button>
+
+    <!-- Profile -->
+    <div class="profile-wrapper">
+
+        <button type="button"
+                class="profile-button"
+                id="profile-btn"
+                aria-expanded="false">
+
+            <span class="profile-avatar">AM</span>
+
+            <span class="profile-info">
+                <strong>Alex</strong>
+                <small>Student</small>
+            </span>
+
+            <span class="profile-arrow">⌄</span>
+        </button>
+
+        <div class="profile-dropdown" id="profile-dropdown" hidden>
+            <p>Alex Morgan</p>
+            <span>Student account</span>
+        </div>
+
+    </div>
+
+</div>
+
+        </header>
+
+        <!-- Introduction -->
+        <section class="planner-intro">
+            <div>
+                <p class="section-label">BUILD YOUR RHYTHM</p>
+                <h1>Study Planner</h1>
+                <p class="intro-description">
+                    Shape a balanced week with focused sessions
+                    and room to recharge.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                id="show-form-btn"
+                class="btn btn-primary">
+                + Add session
+            </button>
+        </section>
+
+        <!-- Add session form -->
+        <section class="planner-card form-section" id="form-section" hidden>
+
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">PLAN YOUR TIME</p>
+                    <h2>Add a study session</h2>
+                </div>
+
+                <button type="button" id="close-form-btn"
+                        class="close-form-btn"
+                        aria-label="Close form">
+                    ×
+                </button>
+            </div>
+
+            <form id="session-form" novalidate>
+
+                <div class="form-group">
+                    <label for="session-course">Course</label>
+
+                    <select id="session-course" name="courseId">
+                        <option value="">Choose a course</option>
+                    </select>
+
+                    <span class="error-message" id="error-courseId"></span>
+
+                    <p id="course-hint" hidden>
+                        No courses yet. Add a course on the Courses page first.
+                    </p>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="session-date">Date</label>
+
+                        <input
+                            type="date"
+                            id="session-date"
+                            name="date"
+                            required>
+
+                        <span class="error-message" id="error-date"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="session-topic">Topic</label>
+
+                        <input
+                            type="text"
+                            id="session-topic"
+                            name="topic"
+                            placeholder="What will you study?"
+                            required>
+
+                        <span class="error-message" id="error-topic"></span>
+                    </div>
+
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="session-start">Start time</label>
+                        <input
+                            type="time"
+                            id="session-start"
+                            name="startTime"
+                            required>
+
+                        <span class="error-message" id="error-startTime"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="session-end">End time</label>
+
+                        <input
+                            type="time"
+                            id="session-end"
+                            name="endTime"
+                            required>
+
+                        <span class="error-message" id="error-endTime"></span>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Save session
+                </button>
+
+            </form>
+        </section>
+
+        <!-- Weekly calendar -->
+        <section class="planner-card weekly-section">
+
+            <div class="calendar-heading">
+
+                <div>
+                    <h2 id="month-heading">November 2026</h2>
+                    <p id="week-range"></p>
+                </div>
+
+                <div class="calendar-controls">
+
+                    <button type="button" id="next-week"
+                            aria-label="Next week">
+                        ›
+                    </button>
+
+                    <button type="button" id="today-btn">
+                        Today
+                    </button>
+
+                    <button type="button" id="previous-week"
+                            aria-label="Previous week">
+                        ‹
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div id="calendar-days" class="calendar-days"></div>
+
+            <div class="weekly-summary">
+                <span>
+                    ◷ <strong id="weekly-hours">0</strong> planned hours
+                </span>
+
+                <span>
+                    ◎ Weekly goal: 8 hours
+                </span>
+            </div>
+
+        </section>
+
+        <!-- Daily plan -->
+        <section class="planner-card daily-section">
+
+            <div class="daily-heading">
+
+                <div>
+                    <p class="section-label">DAILY PLAN</p>
+                    <h2 id="selected-date-heading"></h2>
+                </div>
+
+                <button type="button" id="daily-add-btn"
+                        class="add-icon-btn"
+                        aria-label="Add session">
+                    +
+                </button>
+
+            </div>
+
+            <p id="session-empty" class="empty-message" hidden>
+                No study sessions planned for this day.
+            </p>
+
+            <div id="session-list" class="session-list"></div>
+
+        </section>
+
+        <!-- All sessions -->
+        <details class="planner-card all-sessions-section">
+
+            <summary>View all planned sessions</summary>
+
+            <p id="all-sessions-empty" class="empty-message" hidden>
+                No study sessions planned yet.
+            </p>
+
+            <div id="all-session-list" class="session-list"></div>
+
+        </details>
+
+    </main>
+
+</div>
+
+</body>
+<script type="module" src="../js/planner.js"></script>
+</html>
