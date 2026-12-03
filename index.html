@@ -15,16 +15,13 @@
             <span class="brand-icon" aria-hidden="true">✏️</span>
             <span class="brand-name">StudentHub</span>
           </a>
-          <button
-            type="button"
-            class="sidebar-toggle"
-            aria-label="Toggle sidebar navigation"
-          >
-            ☰
-          </button>
         </div>
 
-        <nav class="sidebar-nav" aria-label="Workspace navigation">
+        <nav
+          class="sidebar-nav"
+          id="sidebar-nav"
+          aria-label="Workspace navigation"
+        >
           <p class="nav-section-label">WORKSPACE</p>
           <ul class="nav-list">
             <li class="nav-item active">
@@ -92,6 +89,15 @@
       <!-- Main content of the dashboard -->
       <main class="main-dashboard">
         <header class="topbar">
+          <button
+            type="button"
+            class="sidebar-toggle"
+            aria-label="Open navigation menu"
+            aria-controls="sidebar-nav"
+            aria-expanded="false"
+          >
+            ☰
+          </button>
           <div class="topbar-title-group">
             <p class="workspace-label">STUDENT WORKSPACE</p>
             <h2 class="page-title">Dashboard</h2>
@@ -326,5 +332,6 @@
         </div>
       </main>
     </div>
+    <script type="module" src="js/dashboard.js"></script>
   </body>
 </html>
