@@ -1,0 +1,793 @@
+/* ============================================================
+   STUDENTHUB — PROGRESS SUMMARY
+   File: css/progress.css
+
+   All styles are scoped under .progress-page.
+   ============================================================ */
+
+
+/* ============================================================
+   1. PAGE INTRODUCTION
+   ============================================================ */
+
+.progress-page .page-header {
+  margin-bottom: var(--space-6);
+}
+
+.progress-page .progress-eyebrow {
+  margin-bottom: var(--space-2);
+  color: var(--primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.progress-page .page-header h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: var(--font-weight-extrabold);
+  color: var(--text);
+}
+
+.progress-page .page-description {
+  margin-top: var(--space-2);
+  color: var(--muted);
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+}
+
+
+/* ============================================================
+   2. DASHBOARD GRID
+   ============================================================ */
+
+.progress-page .progress-dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: stretch;
+}
+
+.progress-page .progress-card {
+  position: relative;
+  min-width: 0;
+  padding: var(--space-5);
+  overflow: hidden;
+
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+
+  color: var(--text);
+}
+
+
+/* ============================================================
+   3. OVERALL TASK COMPLETION — HERO CARD
+   ============================================================ */
+
+.progress-page .overall-card {
+  display: flex;
+  align-items: center;
+  min-height: 210px;
+  padding: var(--space-6);
+
+  background: linear-gradient(
+    120deg,
+    #3730a3 0%,
+    #5146e5 55%,
+    #7165ed 100%
+  );
+
+  border: none;
+  color: #ffffff;
+}
+
+.progress-page .overall-card::after {
+  content: "";
+  position: absolute;
+  top: -90px;
+  right: 40px;
+
+  width: 230px;
+  height: 230px;
+
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.progress-page .overall-content {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+
+  width: 100%;
+}
+
+.progress-page .overall-information {
+  flex: 1;
+  min-width: 0;
+}
+
+.progress-page .overall-eyebrow {
+  margin-bottom: var(--space-3);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.12em;
+}
+
+.progress-page .overall-card h2 {
+  margin: 0;
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: clamp(17px, 2vw, 22px);
+  font-weight: var(--font-weight-bold);
+}
+
+.progress-page .overall-description {
+  max-width: 330px;
+  margin-top: var(--space-2);
+  color: rgba(255, 255, 255, 0.78);
+  font-size: var(--font-size-md);
+  line-height: 1.5;
+}
+
+.progress-page .overall-main-stats {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  margin-top: var(--space-5);
+}
+
+.progress-page .overall-percentage {
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: var(--font-weight-extrabold);
+  line-height: 1;
+}
+
+.progress-page .overall-small-stats {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.progress-page .overall-small-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.progress-page .overall-small-stats strong {
+  color: #ffffff;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.progress-page .overall-small-stats span {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: var(--font-size-xs);
+}
+
+.progress-page .overall-total {
+  margin-top: var(--space-3);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: var(--font-size-sm);
+}
+
+
+/* ============================================================
+   4. CIRCULAR COMPLETION INDICATOR
+   ============================================================ */
+
+.progress-page .completion-ring {
+  position: relative;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+
+  width: clamp(100px, 13vw, 140px);
+  aspect-ratio: 1;
+
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.progress-page .completion-ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+
+.progress-page .ring-track,
+.progress-page .ring-progress {
+  fill: none;
+  stroke-width: 9;
+}
+
+.progress-page .ring-track {
+  stroke: rgba(255, 255, 255, 0.2);
+}
+
+.progress-page .ring-progress {
+  stroke: #ffffff;
+  stroke-linecap: round;
+  stroke-dasharray: 301.59;
+  stroke-dashoffset: 301.59;
+  transition: stroke-dashoffset 700ms ease;
+}
+
+.progress-page .ring-center {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.progress-page .ring-center strong {
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-extrabold);
+}
+
+.progress-page .ring-center span {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: var(--font-size-xs);
+}
+
+
+/* ============================================================
+   5. CURRENT STUDY STREAK
+   ============================================================ */
+
+.progress-page .streak-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.progress-page .streak-icon {
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+
+  margin-bottom: var(--space-3);
+
+  border-radius: var(--radius-lg);
+  background: #fff1e5;
+  color: #ed8b35;
+
+  font-size: 24px;
+  font-weight: var(--font-weight-bold);
+}
+
+.progress-page .streak-card h2 {
+  margin: 0;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+}
+
+.progress-page .streak-caption {
+  margin-top: var(--space-1);
+  color: var(--muted);
+  font-size: var(--font-size-xs);
+}
+
+.progress-page .streak-number {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-block: var(--space-3);
+}
+
+.progress-page .streak-number strong {
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-size: 34px;
+  font-weight: var(--font-weight-extrabold);
+}
+
+.progress-page .streak-number span {
+  color: var(--muted);
+  font-size: var(--font-size-base);
+}
+
+.progress-page .streak-detail {
+  color: var(--muted);
+  font-size: var(--font-size-xs);
+  line-height: 1.5;
+}
+
+.progress-page .streak-weekdays {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.progress-page .weekday {
+  display: grid;
+  place-items: center;
+
+  width: 25px;
+  height: 25px;
+
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+
+  color: var(--muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.progress-page .weekday.is-active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+
+/* ============================================================
+   6. SHARED CARD HEADERS
+   ============================================================ */
+
+.progress-page .progress-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+
+  margin-bottom: var(--space-5);
+}
+
+.progress-page .progress-card-header h2 {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.progress-page .progress-card-header p {
+  margin-top: var(--space-1);
+  color: var(--muted);
+  font-size: var(--font-size-md);
+}
+
+
+/* ============================================================
+   7. WEEKLY PRODUCTIVITY
+   ============================================================ */
+
+.progress-page .weekly-badge {
+  flex: 0 0 auto;
+  padding: var(--space-2) var(--space-3);
+
+  border-radius: var(--radius-pill);
+  background: rgba(20, 184, 166, 0.12);
+  color: var(--teal);
+
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.progress-page .weekly-chart {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: end;
+  gap: var(--space-3);
+
+  min-height: 190px;
+  padding-top: var(--space-3);
+}
+
+.progress-page .chart-day {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+
+  min-width: 0;
+  height: 100%;
+}
+
+.progress-page .chart-bar-area {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  width: 100%;
+  height: 145px;
+}
+
+.progress-page .chart-bar {
+  width: min(100%, 35px);
+  min-height: 0;
+
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(
+    180deg,
+    #8177f2 0%,
+    #5146e5 100%
+  );
+
+  transition: height 400ms ease;
+}
+
+.progress-page .chart-day-label {
+  color: var(--muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.progress-page .chart-day-value {
+  color: var(--text);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+
+/* ============================================================
+   8. STUDY SESSION STATISTICS
+   ============================================================ */
+
+.progress-page .sessions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.progress-page .session-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  min-width: 0;
+  min-height: 100px;
+
+  padding: var(--space-3);
+
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+  border: 1px solid transparent;
+}
+
+.progress-page .session-stat-icon {
+  display: grid;
+  place-items: center;
+
+  width: 28px;
+  height: 28px;
+
+  margin-bottom: var(--space-2);
+
+  border-radius: var(--radius-sm);
+  background: var(--primary-soft);
+  color: var(--primary);
+
+  font-size: var(--font-size-lg);
+}
+
+.progress-page .session-stat strong {
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-extrabold);
+}
+
+.progress-page .session-stat > span:last-child {
+  margin-top: var(--space-1);
+  color: var(--muted);
+  font-size: var(--font-size-xs);
+}
+
+
+/* ============================================================
+   9. COURSE PROGRESS
+   ============================================================ */
+
+.progress-page .course-progress-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.progress-page .course-progress-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
+}
+
+.progress-page .course-name {
+  min-width: 0;
+  overflow: hidden;
+
+  color: var(--text);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.progress-page .course-percent {
+  color: var(--muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.progress-page .course-progress-track {
+  grid-column: 1 / -1;
+
+  width: 100%;
+  height: 7px;
+
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+}
+
+.progress-page .course-progress-fill {
+  display: block;
+
+  height: 100%;
+  width: 0;
+
+  border-radius: inherit;
+  background: var(--primary);
+
+  transition: width 500ms ease;
+}
+
+.progress-page .course-empty-state {
+  padding: var(--space-5);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-lg);
+
+  color: var(--muted);
+  font-size: var(--font-size-md);
+  line-height: 1.6;
+  text-align: center;
+}
+
+.progress-page .course-empty-state[hidden] {
+  display: none;
+}
+
+
+/* ============================================================
+   10. WEEKLY INSIGHT
+   ============================================================ */
+
+.progress-page .insight-card {
+  background: linear-gradient(
+    135deg,
+    var(--primary-soft),
+    var(--surface)
+  );
+  border-color: transparent;
+}
+
+.progress-page .insight-content {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.progress-page .insight-eyebrow {
+  margin-bottom: var(--space-2);
+  color: var(--primary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.12em;
+}
+
+.progress-page .insight-content h2 {
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.progress-page .insight-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+
+  width: 42px;
+  height: 42px;
+
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--primary);
+
+  font-size: 24px;
+}
+
+.progress-page .insight-text {
+  max-width: 450px;
+  margin-top: var(--space-5);
+
+  color: var(--muted);
+  font-size: var(--font-size-md);
+  line-height: 1.8;
+}
+
+
+/* ============================================================
+   11. TABLET RESPONSIVENESS
+   ============================================================ */
+
+@media (max-width: 1023px) {
+
+  .progress-page .progress-dashboard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .progress-page .overall-card {
+    grid-column: 1 / -1;
+  }
+
+  .progress-page .streak-card {
+    grid-column: 1 / -1;
+  }
+
+}
+
+
+/* ============================================================
+   12. MOBILE RESPONSIVENESS
+   ============================================================ */
+
+@media (max-width: 767px) {
+
+  .progress-page .progress-dashboard {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .progress-page .progress-card {
+    padding: var(--space-4);
+  }
+
+  .progress-page .overall-card,
+  .progress-page .streak-card {
+    grid-column: auto;
+  }
+
+  .progress-page .overall-card {
+    min-height: 190px;
+  }
+
+  .progress-page .overall-content {
+    gap: var(--space-3);
+  }
+
+  .progress-page .overall-main-stats {
+    gap: var(--space-3);
+  }
+
+  .progress-page .completion-ring {
+    width: 90px;
+  }
+
+  .progress-page .ring-center strong {
+    font-size: var(--font-size-xl);
+  }
+
+  .progress-page .weekly-chart {
+    gap: var(--space-2);
+    min-height: 175px;
+  }
+
+  .progress-page .chart-bar-area {
+    height: 125px;
+  }
+
+  .progress-page .chart-day-value {
+    font-size: 8px;
+  }
+
+}
+
+
+/* ============================================================
+   13. SMALL MOBILE SCREENS
+   ============================================================ */
+
+@media (max-width: 420px) {
+
+  .progress-page .overall-content {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .progress-page .overall-card {
+    padding: var(--space-4);
+  }
+
+  .progress-page .overall-information {
+    flex-basis: calc(100% - 88px);
+  }
+
+  .progress-page .overall-description {
+    font-size: var(--font-size-xs);
+  }
+
+  .progress-page .overall-small-stats {
+    gap: var(--space-2);
+  }
+
+  .progress-page .completion-ring {
+    width: 76px;
+  }
+
+  .progress-page .overall-percentage {
+    font-size: 30px;
+  }
+
+  .progress-page .streak-weekdays {
+    gap: var(--space-1);
+  }
+
+  .progress-page .weekday {
+    width: 27px;
+    height: 27px;
+  }
+
+  .progress-page .sessions-grid {
+    gap: var(--space-2);
+  }
+
+  .progress-page .session-stat {
+    padding: var(--space-2);
+  }
+
+  .progress-page .session-stat strong {
+    font-size: var(--font-size-lg);
+  }
+
+}
+
+
+/* ============================================================
+   14. ACCESSIBILITY
+   ============================================================ */
+
+.progress-page .progress-card {
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .progress-page .ring-progress,
+  .progress-page .chart-bar,
+  .progress-page .course-progress-fill {
+    transition: none;
+  }
+
+}
