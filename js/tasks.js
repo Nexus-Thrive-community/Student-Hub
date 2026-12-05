@@ -1,425 +1,488 @@
-
-/* =========================================================
-   STUDENTHUB - TASK MANAGER
-   Developer: Bethelehem Eshetu
-   Guide: 7
-   Requirements: FR-TASK-01 to FR-TASK-07
-========================================================= */
+/* ==========================================================================
+   StudentHub - tasks.js
+   Owner: Bethlehem (Task Manager Developer)
+   Purpose: CRUD, validation, filtering, search, sorting, theme toggle, and
+            deadline notifications for Tasks (FR-TASK-01 to FR-TASK-07).
+   Rules:   - Use storage.js and constants.js only (never localStorage directly).
+            - Keep exact task schema: id, title, dueDate, priority, status,
+              courseId, createdAt.
+            - No console.log, no innerHTML for user/course data.
+   ========================================================================== */
 
 import { renderNavbar } from "./shared/navbar.js";
-
-import {
-    getAll,
-    add,
-    update,
-    remove
-} from "./shared/storage.js";
-
-import {
-    STORAGE_KEYS,
-    PRIORITIES,
-    TASK_STATUSES
-} from "./shared/constants.js";
-
+import { getAll, add, update, remove } from "./shared/storage.js";
+import { STORAGE_KEYS, PRIORITIES, TASK_STATUSES } from "./shared/constants.js";
 import { validateTask } from "./shared/validators.js";
 import { buildTaskNotifications } from "./shared/task-notifications.js";
 
-/* =========================================================
-   1. STATE
-========================================================= */
+// [Q37] Default task ordering: nearest due date first, then earlier creation time.
+const DEFAULT_SORT = "soonest";
+const FEEDBACK_DURATION_MS = 3500;
+
+const PRIORITY_RANK = Object.freeze({
+  high: 3,
+  medium: 2,
+  low: 1
+});
+
+const COURSE_COLORS = [
+  "var(--course-color-1)",
+  "var(--course-color-2)",
+  "var(--course-color-3)",
+  "var(--course-color-4)",
+  "var(--course-color-5)",
+  "var(--course-color-6)"
+];
+
+const MOON_ICON = [
+  { tag: "path", attrs: { d: "M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" } }
+];
+
+const SUN_ICON = [
+  { tag: "circle", attrs: { cx: "12", cy: "12", r: "4" } },
+  { tag: "path", attrs: { d: "M12 2v2" } },
+  { tag: "path", attrs: { d: "M12 20v2" } },
+  { tag: "path", attrs: { d: "m4.93 4.93 1.41 1.41" } },
+  { tag: "path", attrs: { d: "m17.66 17.66 1.41 1.41" } },
+  { tag: "path", attrs: { d: "M2 12h2" } },
+  { tag: "path", attrs: { d: "M20 12h2" } },
+  { tag: "path", attrs: { d: "m6.34 17.66-1.41 1.41" } },
+  { tag: "path", attrs: { d: "m19.07 4.93-1.41 1.41" } }
+];
 
 const state = {
-    editingId: null,
-    statusFilter: "all",
-    priorityFilter: "all",
-    searchQuery: "",
-    sortBy: "soonest",
-    viewMode: "cards",
-    isSubmitting: false,
-    lastTrigger: null
+  editingId: null,
+  isSubmitting: false,
+  statusFilter: "all",
+  priorityFilter: "all",
+  searchQuery: "",
+  sortBy: DEFAULT_SORT,
+  viewMode: "cards",
+  lastTrigger: null,
+  feedbackTimer: null
 };
-
-const PRIORITY_RANK = {
-    high: 3,
-    medium: 2,
-    low: 1
-};
-
-/* =========================================================
-   2. HTML ELEMENTS
-========================================================= */
 
 const elements = {
-    themeToggle: document.getElementById("theme-toggle"),
-    moonIcon: document.getElementById("theme-icon-moon"),
-    sunIcon: document.getElementById("theme-icon-sun"),
-
-    notificationToggle: document.getElementById("notification-toggle"),
-    notificationDot: document.getElementById("notification-dot"),
-    notificationPanel: document.getElementById("notification-panel"),
-    notificationClose: document.getElementById("notification-close"),
-    notificationList: document.getElementById("notification-list"),
-
-    openModal: document.getElementById("open-task-modal"),
-    modal: document.getElementById("task-modal"),
-    modalTitle: document.getElementById("task-modal-title"),
-    modalSubtitle: document.getElementById("task-modal-subtitle"),
-
-    form: document.getElementById("task-form"),
-    submitButton: document.getElementById("task-submit"),
-    cancelButton: document.getElementById("task-cancel"),
-    courseHint: document.getElementById("course-hint"),
-
-    statusFilter: document.getElementById("filter-status"),
-    priorityFilter: document.getElementById("filter-priority"),
-    sortSelect: document.getElementById("sort-tasks"),
-    searchInput: document.getElementById("task-search"),
-
-    listViewButton: document.getElementById("view-list"),
-    cardsViewButton: document.getElementById("view-cards"),
-
-    taskList: document.getElementById("task-list"),
-    emptyBox: document.getElementById("task-empty"),
-    emptyMessage: document.getElementById("task-empty-message"),
-    visibleCount: document.getElementById("task-visible-count"),
-
-    totalStat: document.getElementById("stat-total"),
-    completedStat: document.getElementById("stat-completed"),
-    pendingStat: document.getElementById("stat-pending"),
-    percentStat: document.getElementById("stat-percent"),
-    progressBar: document.getElementById("stat-progress-bar"),
-    progressTrack: document.getElementById("stat-progress-track")
+  themeToggleBtn: document.getElementById("theme-toggle"),
+  notificationToggleBtn: document.getElementById("notification-toggle"),
+  notificationDot: document.getElementById("notification-dot"),
+  notificationPanel: document.getElementById("notification-panel"),
+  notificationCloseBtn: document.getElementById("notification-close"),
+  notificationList: document.getElementById("notification-list"),
+  feedbackBanner: document.getElementById("task-feedback"),
+  openModalBtn: document.getElementById("open-task-modal"),
+  emptyAddBtn: document.getElementById("empty-add-task"),
+  modal: document.getElementById("task-modal"),
+  modalTitle: document.getElementById("task-modal-title"),
+  modalSubtitle: document.getElementById("task-modal-subtitle"),
+  form: document.getElementById("task-form"),
+  submitBtn: document.getElementById("task-submit"),
+  cancelBtn: document.getElementById("task-cancel"),
+  courseHint: document.getElementById("course-hint"),
+  filterStatus: document.getElementById("filter-status"),
+  filterPriority: document.getElementById("filter-priority"),
+  sortTasks: document.getElementById("sort-tasks"),
+  searchInput: document.getElementById("task-search"),
+  viewListBtn: document.getElementById("view-list"),
+  viewCardsBtn: document.getElementById("view-cards"),
+  visibleCount: document.getElementById("task-visible-count"),
+  taskList: document.getElementById("task-list"),
+  emptyBox: document.getElementById("task-empty"),
+  emptyTitle: document.getElementById("task-empty-title"),
+  emptyMessage: document.getElementById("task-empty-message"),
+  statTotal: document.getElementById("stat-total"),
+  statCompleted: document.getElementById("stat-completed"),
+  statPending: document.getElementById("stat-pending"),
+  statPercent: document.getElementById("stat-percent"),
+  statProgressTrack: document.getElementById("stat-progress-track"),
+  statProgressBar: document.getElementById("stat-progress-bar")
 };
 
-/* =========================================================
-   3. HELPER FUNCTIONS
-========================================================= */
-
-function getField(name) {
-    return elements.form.elements.namedItem(name);
-}
-
-function readCollection(key) {
-    try {
-        const records = getAll(key);
-        return Array.isArray(records) ? records : [];
-    } catch (error) {
-        console.error("Unable to read stored data:", error);
-        return [];
-    }
-}
-
 function formatLabel(value) {
-    if (!value) return "";
-
-    return value.charAt(0).toUpperCase() + value.slice(1);
+  if (typeof value !== "string" || value.length === 0) {
+    return "";
+  }
+  return value.charAt(0).toUpperCase() + value.slice(1);
 }
 
-/* =========================================================
-   4. DATE FUNCTIONS
-========================================================= */
+function createSvgIcon(paths) {
+  const svgNS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNS, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "2");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
 
-function parseISODate(value) {
-    if (
-        typeof value !== "string" ||
-        !/^\d{4}-\d{2}-\d{2}$/.test(value)
-    ) {
-        return null;
-    }
+  paths.forEach(({ tag, attrs }) => {
+    const node = document.createElementNS(svgNS, tag);
+    Object.entries(attrs).forEach(([key, val]) => node.setAttribute(key, val));
+    svg.append(node);
+  });
 
-    const [year, month, day] = value.split("-").map(Number);
-
-    const date = new Date(year, month - 1, day);
-
-    if (
-        date.getFullYear() !== year ||
-        date.getMonth() !== month - 1 ||
-        date.getDate() !== day
-    ) {
-        return null;
-    }
-
-    return date;
+  return svg;
 }
 
-function getDayDifference(value) {
-    const dueDate = parseISODate(value);
+function showFeedback(message, isError = false) {
+  if (state.feedbackTimer) {
+    window.clearTimeout(state.feedbackTimer);
+  }
 
-    if (!dueDate) return null;
+  elements.feedbackBanner.textContent = message;
+  elements.feedbackBanner.classList.toggle("is-error", isError);
+  elements.feedbackBanner.hidden = false;
 
-    const now = new Date();
-
-    const today = new Date(
-        now.getFullYear(),
-        now.getMonth(),
-        now.getDate()
-    );
-
-    return Math.round(
-        (dueDate.getTime() - today.getTime()) / 86400000
-    );
+  state.feedbackTimer = window.setTimeout(() => {
+    elements.feedbackBanner.hidden = true;
+    elements.feedbackBanner.textContent = "";
+    state.feedbackTimer = null;
+  }, FEEDBACK_DURATION_MS);
 }
 
-function formatDueDate(value) {
-    const date = parseISODate(value);
+// ---- Theme toggle (uses .dark class from variables.css) -------------------
 
-    if (!date) return "Invalid due date";
+function syncThemeUI() {
+  const isDark = document.documentElement.classList.contains("dark");
+  const label = isDark ? "Switch to light theme" : "Switch to dark theme";
 
-    const difference = getDayDifference(value);
-
-    if (difference === 0) return "Due today";
-    if (difference === 1) return "Due tomorrow";
-    if (difference === -1) return "Due yesterday";
-
-    const formatted = date.toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric"
-    });
-
-    return `Due ${formatted}`;
-}
-
-/* =========================================================
-   5. DARK MODE
-========================================================= */
-
-function syncTheme() {
-    const isDark =
-        document.documentElement.dataset.theme === "dark";
-
-    if (elements.moonIcon) {
-        elements.moonIcon.hidden = isDark;
-    }
-
-    if (elements.sunIcon) {
-        elements.sunIcon.hidden = !isDark;
-    }
-
-    elements.themeToggle.setAttribute(
-        "aria-pressed",
-        String(isDark)
-    );
+  elements.themeToggleBtn.replaceChildren(
+    createSvgIcon(isDark ? SUN_ICON : MOON_ICON)
+  );
+  elements.themeToggleBtn.setAttribute("aria-pressed", String(isDark));
+  elements.themeToggleBtn.setAttribute("aria-label", label);
+  elements.themeToggleBtn.title = label;
 }
 
 function toggleTheme() {
-    const isDark =
-        document.documentElement.dataset.theme === "dark";
-
-    document.documentElement.dataset.theme =
-        isDark ? "light" : "dark";
-
-    syncTheme();
+  document.documentElement.classList.toggle("dark");
+  syncThemeUI();
 }
 
-/* =========================================================
-   6. COURSE DROPDOWN
-   FR-TASK-07
-========================================================= */
+// ---- Deadline notifications (derived from STORAGE_KEYS.TASKS) ------------
+
+function getDayDifference(dateString) {
+  if (!dateString) return null;
+
+  const parts = dateString.split("-").map(Number);
+  if (parts.length !== 3 || parts.some(Number.isNaN)) {
+    return null;
+  }
+
+  const [year, month, day] = parts;
+  const due = new Date(year, month - 1, day);
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.round((due - today) / 86400000);
+}
+
+function buildNotifications(allTasks) {
+  const items = [];
+
+  allTasks.forEach((task) => {
+    if (task.status === "completed") return;
+
+    const diffDays = getDayDifference(task.dueDate);
+    if (diffDays === null) return;
+
+    if (diffDays < 0) {
+      const daysAgo = Math.abs(diffDays);
+      items.push({
+        kind: "overdue",
+        badge: "Overdue",
+        message: `${task.title} was due ${daysAgo} ${daysAgo === 1 ? "day" : "days"} ago.`,
+        order: diffDays
+      });
+    } else if (diffDays === 0) {
+      items.push({
+        kind: "today",
+        badge: "Due today",
+        message: `${task.title} is due today.`,
+        order: 0
+      });
+    } else if (diffDays <= 3) {
+      items.push({
+        kind: "upcoming",
+        badge: "Upcoming",
+        message: `${task.title} is due in ${diffDays} ${diffDays === 1 ? "day" : "days"}.`,
+        order: diffDays
+      });
+    }
+  });
+
+  return items.sort((a, b) => a.order - b.order);
+}
+
+function renderNotifications(allTasks) {
+  const notifications = buildNotifications(allTasks);
+  elements.notificationDot.hidden = notifications.length === 0;
+  elements.notificationToggleBtn.setAttribute(
+    "aria-label",
+    notifications.length > 0
+      ? `Notifications (${notifications.length} upcoming or overdue)`
+      : "Notifications"
+  );
+
+  elements.notificationList.replaceChildren();
+
+  if (notifications.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "tasks-notification-empty";
+    empty.textContent = "No overdue or upcoming deadlines.";
+    elements.notificationList.append(empty);
+    return;
+  }
+
+  const fragment = document.createDocumentFragment();
+  notifications.forEach((entry) => {
+    const card = document.createElement("div");
+    card.className = `tasks-notification-item tasks-notification-item--${entry.kind}`;
+
+    const badge = document.createElement("span");
+    badge.className = "tasks-notification-badge";
+    badge.textContent = entry.badge;
+
+    const msg = document.createElement("p");
+    msg.className = "tasks-notification-msg";
+    msg.textContent = entry.message;
+
+    card.append(badge, msg);
+    fragment.append(card);
+  });
+
+  elements.notificationList.append(fragment);
+}
+
+function setNotificationPanelOpen(isOpen) {
+  elements.notificationPanel.hidden = !isOpen;
+  elements.notificationToggleBtn.setAttribute("aria-expanded", String(isOpen));
+}
+
+// ---- Course & form helpers ------------------------------------------------
 
 function getCourseLookup() {
-    const courses = readCollection(STORAGE_KEYS.COURSES);
+  const courses = getAll(STORAGE_KEYS.COURSES);
+  const lookup = new Map();
 
-    const lookup = new Map();
-
-    courses.forEach(course => {
-        lookup.set(course.id, {
-            name: String(course.name || course.code || "Unnamed course")
-        });
+  courses.forEach((course, index) => {
+    lookup.set(course.id, {
+      name: course.name || course.code || "Unnamed course",
+      color: course.color || COURSE_COLORS[index % COURSE_COLORS.length]
     });
+  });
 
-    return lookup;
+  return lookup;
 }
-
-function fillCourseSelect() {
-    const select = getField("courseId");
-
-    const courses = readCollection(STORAGE_KEYS.COURSES);
-
-    select.replaceChildren();
-
-    const defaultOption = document.createElement("option");
-
-    defaultOption.value = "";
-    defaultOption.textContent = "No course";
-
-    select.append(defaultOption);
-
-    courses.forEach(course => {
-        const option = document.createElement("option");
-
-        option.value = course.id;
-        option.textContent = String(
-            course.name || course.code || "Unnamed course"
-        );
-
-        select.append(option);
-    });
-
-    if (elements.courseHint) {
-        elements.courseHint.hidden = courses.length > 0;
-    }
-}
-
-/* =========================================================
-   7. FILL DROPDOWNS
-========================================================= */
 
 function fillSelects() {
-    const prioritySelect = getField("priority");
-    const statusSelect = getField("status");
+  const prioritySelect = elements.form.priority;
+  const statusSelect = elements.form.status;
+  const courseSelect = elements.form.courseId;
 
-    prioritySelect.replaceChildren();
+  prioritySelect.replaceChildren();
+  PRIORITIES.forEach((priority) => {
+    const option = document.createElement("option");
+    option.value = priority;
+    option.textContent = formatLabel(priority);
+    prioritySelect.append(option);
+  });
 
-    PRIORITIES.forEach(priority => {
-        prioritySelect.add(
-            new Option(formatLabel(priority), priority)
-        );
-    });
+  statusSelect.replaceChildren();
+  TASK_STATUSES.forEach((status) => {
+    const option = document.createElement("option");
+    option.value = status;
+    option.textContent = formatLabel(status);
+    statusSelect.append(option);
+  });
 
-    statusSelect.replaceChildren();
+  elements.filterStatus.replaceChildren(new Option("All", "all"));
+  TASK_STATUSES.forEach((status) => {
+    elements.filterStatus.append(new Option(formatLabel(status), status));
+  });
 
-    TASK_STATUSES.forEach(status => {
-        statusSelect.add(
-            new Option(formatLabel(status), status)
-        );
-    });
+  elements.filterPriority.replaceChildren(new Option("All", "all"));
+  PRIORITIES.forEach((priority) => {
+    elements.filterPriority.append(new Option(formatLabel(priority), priority));
+  });
 
-    elements.statusFilter.replaceChildren(
-        new Option("All", "all")
-    );
-
-    TASK_STATUSES.forEach(status => {
-        elements.statusFilter.add(
-            new Option(formatLabel(status), status)
-        );
-    });
-
-    elements.priorityFilter.replaceChildren(
-        new Option("All", "all")
-    );
-
-    PRIORITIES.forEach(priority => {
-        elements.priorityFilter.add(
-            new Option(formatLabel(priority), priority)
-        );
-    });
-
-    fillCourseSelect();
+  fillCourseSelect(courseSelect);
 }
 
-/* =========================================================
-   8. VALIDATION
-   FR-TASK-06
-========================================================= */
+function fillCourseSelect(courseSelect, preservedCourseId = "") {
+  const courses = getAll(STORAGE_KEYS.COURSES);
+  courseSelect.replaceChildren();
+
+  const noneOption = document.createElement("option");
+  noneOption.value = "";
+  noneOption.textContent = "No course";
+  courseSelect.append(noneOption);
+
+  let hasPreservedCourse = preservedCourseId === "";
+
+  courses.forEach((course) => {
+    const option = document.createElement("option");
+    option.value = course.id;
+    option.textContent = course.name || course.code || "Unnamed course";
+    if (course.id === preservedCourseId) {
+      hasPreservedCourse = true;
+    }
+    courseSelect.append(option);
+  });
+
+  if (preservedCourseId && !hasPreservedCourse) {
+    const missingOption = document.createElement("option");
+    missingOption.value = preservedCourseId;
+    missingOption.textContent = "Unknown course (deleted)";
+    courseSelect.append(missingOption);
+  }
+
+  elements.courseHint.hidden = courses.length > 0;
+}
+
+function clearFieldError(field) {
+  const input = elements.form[field];
+  const errorEl = document.getElementById(`error-${field}`);
+  if (input) {
+    input.classList.remove("input-error");
+    input.removeAttribute("aria-invalid");
+  }
+  if (errorEl) {
+    errorEl.textContent = "";
+  }
+}
 
 function clearErrors() {
-    const fields = [
-        "title",
-        "dueDate",
-        "priority",
-        "status",
-        "courseId"
-    ];
-
-    fields.forEach(field => {
-        const input = getField(field);
-        const error = document.getElementById(`error-${field}`);
-
-        if (input) {
-            input.classList.remove("is-invalid");
-            input.removeAttribute("aria-invalid");
-        }
-
-        if (error) {
-            error.textContent = "";
-        }
-    });
+  const fields = ["title", "dueDate", "priority", "status", "courseId"];
+  fields.forEach(clearFieldError);
 }
 
 function showErrors(errors) {
-    Object.entries(errors).forEach(([field, message]) => {
-        const input = getField(field);
-        const error = document.getElementById(`error-${field}`);
-
-        if (input) {
-            input.classList.add("is-invalid");
-            input.setAttribute("aria-invalid", "true");
-        }
-
-        if (error) {
-            error.textContent = message;
-        }
-    });
+  Object.entries(errors).forEach(([field, message]) => {
+    const input = elements.form[field];
+    const errorEl = document.getElementById(`error-${field}`);
+    if (input) {
+      input.classList.add("input-error");
+      input.setAttribute("aria-invalid", "true");
+    }
+    if (errorEl) {
+      errorEl.textContent = message;
+    }
+  });
 }
-
-/* =========================================================
-   9. READ FORM DATA
-========================================================= */
 
 function readForm() {
-    return {
-        title: getField("title").value.trim(),
-        dueDate: getField("dueDate").value,
-        priority: getField("priority").value,
-        status: getField("status").value,
-        courseId: getField("courseId").value
-    };
+  return {
+    title: elements.form.title.value.trim(),
+    dueDate: elements.form.dueDate.value,
+    priority: elements.form.priority.value,
+    status: elements.form.status.value,
+    // [Q38] Empty string represents no linked course.
+    courseId: elements.form.courseId.value
+  };
 }
-
-/* =========================================================
-   10. RESET FORM
-========================================================= */
 
 function resetForm() {
-    state.editingId = null;
+  state.editingId = null;
+  state.isSubmitting = false;
+  elements.submitBtn.disabled = false;
+  elements.form.reset();
+  clearErrors();
 
-    elements.form.reset();
+  if (PRIORITIES.includes("medium")) {
+    elements.form.priority.value = "medium";
+  }
+  if (TASK_STATUSES.includes("pending")) {
+    elements.form.status.value = "pending";
+  }
 
-    clearErrors();
-
-    getField("priority").value = "medium";
-    getField("status").value = "pending";
-
-    elements.modalTitle.textContent = "Add a new task";
-
-    elements.modalSubtitle.textContent =
-        "Keep the details concise and actionable.";
-
-    elements.submitButton.textContent = "Add task";
-    elements.submitButton.disabled = false;
-
-    elements.cancelButton.hidden = true;
+  elements.modalTitle.textContent = "Add a new task";
+  elements.modalSubtitle.textContent = "Keep the details concise and actionable.";
+  elements.submitBtn.textContent = "Add task";
 }
 
-/* =========================================================
-   11. MODAL FUNCTIONS
-========================================================= */
-
-function openModal(trigger = null) {
-    state.lastTrigger = trigger;
-
-    setNotificationPanel(false);
-
-    fillCourseSelect();
-
-    elements.modal.hidden = false;
-
-    document.body.classList.add("no-scroll");
-
-    getField("title").focus();
+function openModal(trigger = null, preservedCourseId = "") {
+  state.lastTrigger = trigger;
+  setNotificationPanelOpen(false);
+  fillCourseSelect(elements.form.courseId, preservedCourseId);
+  if (preservedCourseId) {
+    elements.form.courseId.value = preservedCourseId;
+  }
+  elements.modal.hidden = false;
+  document.body.classList.add("no-scroll");
+  elements.form.title.focus();
 }
 
 function closeModal() {
-    elements.modal.hidden = true;
+  elements.modal.hidden = true;
+  document.body.classList.remove("no-scroll");
+  resetForm();
+  if (state.lastTrigger && typeof state.lastTrigger.focus === "function") {
+    state.lastTrigger.focus();
+  }
+  state.lastTrigger = null;
+}
 
-    document.body.classList.remove("no-scroll");
+function formatDueDate(dateString, isCompleted = false) {
+  if (!dateString) {
+    return { text: "No due date", overdue: false };
+  }
 
-    resetForm();
+  const diffDays = getDayDifference(dateString);
+  const overdue = !isCompleted && diffDays !== null && diffDays < 0;
 
-    if (state.lastTrigger) {
-        state.lastTrigger.focus();
+  if (diffDays === 0) return { text: "Due today", overdue: false };
+  if (diffDays === 1) return { text: "Due tomorrow", overdue: false };
+  if (diffDays === -1) {
+    return { text: overdue ? "Due yesterday (Overdue)" : "Due yesterday", overdue };
+  }
+
+  const parts = dateString.split("-").map(Number);
+  if (parts.length !== 3 || parts.some(Number.isNaN)) {
+    return { text: dateString, overdue };
+  }
+
+  const [year, month, day] = parts;
+  const due = new Date(year, month - 1, day);
+  const formatted = due.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric"
+  });
+
+  return {
+    text: overdue ? `Overdue · ${formatted}` : `Due ${formatted}`,
+    overdue
+  };
+}
+
+function updateSummary(allTasks) {
+  const total = allTasks.length;
+  const completed = allTasks.filter((task) => task.status === "completed").length;
+  const pending = total - completed;
+  const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+  elements.statTotal.textContent = String(total);
+  elements.statCompleted.textContent = String(completed);
+  elements.statPending.textContent = String(pending);
+  elements.statPercent.textContent = `${percent}%`;
+  elements.statProgressBar.style.width = `${percent}%`;
+  elements.statProgressTrack.setAttribute("aria-valuenow", String(percent));
+}
+
+function getFilteredAndSortedTasks(allTasks, courseLookup) {
+  const query = state.searchQuery.trim().toLowerCase();
+
+  const filtered = allTasks.filter((task) => {
+    const matchesStatus =
+      state.statusFilter === "all" || task.status === state.statusFilter;
+    const matchesPriority =
+      state.priorityFilter === "all" || task.priority === state.priorityFilter;
+
+    if (!matchesStatus || !matchesPriority) {
+      return false;
     }
 
+<<<<<<< Updated upstream
     state.lastTrigger = null;
 }
 
@@ -473,767 +536,417 @@ function renderNotifications(tasks) {
         elements.notificationList.append(message);
 
         return;
+=======
+    if (!query) {
+      return true;
+>>>>>>> Stashed changes
     }
 
-    const fragment = document.createDocumentFragment();
+    const titleText = (task.title || "").toLowerCase();
+    const courseName = task.courseId
+      ? (courseLookup.get(task.courseId)?.name || "").toLowerCase()
+      : "";
 
-    notifications.forEach(notification => {
-        const item = document.createElement("div");
+    return titleText.includes(query) || courseName.includes(query);
+  });
 
-        item.className = "tasks-notification-item";
-
-        const title = document.createElement("strong");
-        title.textContent = notification.title;
-
-        const message = document.createElement("p");
-        message.textContent = notification.message;
-
-        item.append(title, message);
-
-        fragment.append(item);
-    });
-
-    elements.notificationList.append(fragment);
-}
-
-function setNotificationPanel(open) {
-    elements.notificationPanel.hidden = !open;
-
-    elements.notificationToggle.setAttribute(
-        "aria-expanded",
-        String(open)
-    );
-}
-
-/* =========================================================
-   14. SEARCH, FILTER AND SORT
-========================================================= */
-
-function getFilteredTasks(tasks, courseLookup) {
-    const query = state.searchQuery.toLowerCase().trim();
-
-    const filtered = tasks.filter(task => {
-        const matchesStatus =
-            state.statusFilter === "all" ||
-            task.status === state.statusFilter;
-
-        const matchesPriority =
-            state.priorityFilter === "all" ||
-            task.priority === state.priorityFilter;
-
-        if (!matchesStatus || !matchesPriority) {
-            return false;
-        }
-
-        if (!query) return true;
-
-        const title = String(task.title || "").toLowerCase();
-
-        const courseName = String(
-            courseLookup.get(task.courseId)?.name || ""
-        ).toLowerCase();
-
-        return (
-            title.includes(query) ||
-            courseName.includes(query)
-        );
-    });
-
-    return filtered.sort((a, b) => {
-        if (state.sortBy === "latest") {
-            return b.dueDate.localeCompare(a.dueDate);
-        }
-
-        if (state.sortBy === "priority") {
-            const difference =
-                (PRIORITY_RANK[b.priority] || 0) -
-                (PRIORITY_RANK[a.priority] || 0);
-
-            if (difference !== 0) return difference;
-        }
-
-        return a.dueDate.localeCompare(b.dueDate);
-    });
-}
-
-/* =========================================================
-   15. CREATE SVG ICONS
-========================================================= */
-
-function createIcon(paths) {
-    const namespace = "http://www.w3.org/2000/svg";
-
-    const svg = document.createElementNS(namespace, "svg");
-
-    svg.setAttribute("viewBox", "0 0 24 24");
-    svg.setAttribute("fill", "none");
-    svg.setAttribute("stroke", "currentColor");
-    svg.setAttribute("stroke-width", "2");
-    svg.setAttribute("stroke-linecap", "round");
-    svg.setAttribute("stroke-linejoin", "round");
-    svg.setAttribute("aria-hidden", "true");
-
-    paths.forEach(({ tag, attrs }) => {
-        const element = document.createElementNS(namespace, tag);
-
-        Object.entries(attrs).forEach(([key, value]) => {
-            element.setAttribute(key, value);
-        });
-
-        svg.append(element);
-    });
-
-    return svg;
-}
-
-/* =========================================================
-   16. CREATE TASK CARD
-========================================================= */
-
-function buildTaskCard(task, courseLookup) {
-    const completed = task.status === "completed";
-
-    const item = document.createElement("li");
-
-    item.className = "card task-card";
-
-    if (completed) {
-        item.classList.add("completed");
+  return [...filtered].sort((a, b) => {
+    if (state.sortBy === "latest") {
+      return (b.dueDate || "").localeCompare(a.dueDate || "");
     }
-
-    // Checkbox
-    const checkbox = document.createElement("input");
-
-    checkbox.type = "checkbox";
-    checkbox.className = "task-checkbox";
-    checkbox.checked = completed;
-    checkbox.disabled = completed;
-
-    checkbox.dataset.id = task.id;
-    checkbox.dataset.action = "complete";
-
-    checkbox.setAttribute(
-        "aria-label",
-        `Mark ${task.title} as completed`
-    );
-
-    // Main content
-    const content = document.createElement("div");
-
-    content.className = "task-card-content";
-
-    // Title and priority
-    const top = document.createElement("div");
-
-    top.className = "task-card-top";
-
-    const title = document.createElement("h3");
-
-    title.className = "task-card-title";
-    title.textContent = task.title;
-
-    const priority = document.createElement("span");
-
-    priority.className =
-        `task-priority task-priority--${task.priority}`;
-
-    priority.textContent = formatLabel(task.priority);
-
-    top.append(title, priority);
-
-    // Course
-    const details = document.createElement("div");
-
-    details.className = "task-card-details";
-
-    if (task.courseId) {
-        const course = courseLookup.get(task.courseId);
-
-        const courseElement = document.createElement("div");
-
-        courseElement.className = "task-course";
-
-        const dot = document.createElement("span");
-        dot.className = "task-course-dot";
-
-        const name = document.createElement("span");
-
-        name.textContent = course
-            ? course.name
-            : "Unknown course";
-
-        courseElement.append(dot, name);
-
-        details.append(courseElement);
+    if (state.sortBy === "priority") {
+      const rankDiff = (PRIORITY_RANK[b.priority] || 0) - (PRIORITY_RANK[a.priority] || 0);
+      if (rankDiff !== 0) return rankDiff;
     }
-
-    // Due date
-    const due = document.createElement("div");
-
-    due.className = "task-due-date";
-
-    due.append(
-        createIcon([
-            {
-                tag: "rect",
-                attrs: {
-                    x: "3",
-                    y: "4",
-                    width: "18",
-                    height: "18",
-                    rx: "2"
-                }
-            },
-            {
-                tag: "path",
-                attrs: {
-                    d: "M16 2v4M8 2v4M3 10h18"
-                }
-            }
-        ])
-    );
-
-    const dueText = document.createElement("span");
-
-    dueText.textContent = formatDueDate(task.dueDate);
-
-    due.append(dueText);
-
-    details.append(due);
-
-    // Status
-    const status = document.createElement("span");
-
-    status.className =
-        `task-status task-status--${task.status}`;
-
-    status.textContent = formatLabel(task.status);
-
-    content.append(top, details, status);
-
-    // Action buttons
-    const actions = document.createElement("div");
-
-    actions.className = "task-card-actions";
-
-    const editButton = document.createElement("button");
-
-    editButton.type = "button";
-    editButton.className = "task-action-btn";
-    editButton.dataset.id = task.id;
-    editButton.dataset.action = "edit";
-    editButton.title = "Edit task";
-
-    editButton.setAttribute(
-        "aria-label",
-        `Edit ${task.title}`
-    );
-
-    editButton.append(
-        createIcon([
-            {
-                tag: "path",
-                attrs: { d: "M12 20h9" }
-            },
-            {
-                tag: "path",
-                attrs: { d: "M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z" }
-            }
-        ])
-    );
-
-    const deleteButton = document.createElement("button");
-
-    deleteButton.type = "button";
-    deleteButton.className = "task-action-btn delete";
-    deleteButton.dataset.id = task.id;
-    deleteButton.dataset.action = "delete";
-    deleteButton.title = "Delete task";
-
-    deleteButton.setAttribute(
-        "aria-label",
-        `Delete ${task.title}`
-    );
-
-    deleteButton.append(
-        createIcon([
-            {
-                tag: "path",
-                attrs: { d: "M3 6h18" }
-            },
-            {
-                tag: "path",
-                attrs: { d: "M8 6V4h8v2" }
-            },
-            {
-                tag: "path",
-                attrs: { d: "M19 6l-1 14H6L5 6" }
-            },
-            {
-                tag: "path",
-                attrs: { d: "M10 11v6M14 11v6" }
-            }
-        ])
-    );
-
-    actions.append(editButton, deleteButton);
-
-    item.append(checkbox, content, actions);
-
-    return item;
+    const dateDiff = (a.dueDate || "").localeCompare(b.dueDate || "");
+    if (dateDiff !== 0) return dateDiff;
+    return (a.createdAt || "").localeCompare(b.createdAt || "");
+  });
 }
 
-/* =========================================================
-   17. RENDER TASKS
-   FR-TASK-02
-========================================================= */
+function buildTaskItem(task, courseLookup) {
+  const isCompleted = task.status === "completed";
+
+  const item = document.createElement("li");
+  item.className = "card task-item";
+  if (isCompleted) {
+    item.classList.add("is-completed");
+  }
+
+  const topRow = document.createElement("div");
+  topRow.className = "task-item-top";
+
+  const headingGroup = document.createElement("div");
+  headingGroup.className = "task-item-heading";
+
+  const completeBtn = document.createElement("button");
+  completeBtn.type = "button";
+  completeBtn.className = "task-complete-btn";
+  completeBtn.dataset.id = task.id;
+  completeBtn.dataset.action = "complete";
+  completeBtn.disabled = isCompleted;
+  completeBtn.setAttribute(
+    "aria-label",
+    isCompleted ? `Task "${task.title}" completed` : `Mark "${task.title}" as completed`
+  );
+  completeBtn.title = isCompleted ? "Completed" : "Mark as completed";
+  completeBtn.append(
+    createSvgIcon([
+      { tag: "polyline", attrs: { points: "20 6 9 17 4 12" } }
+    ])
+  );
+
+  const titleEl = document.createElement("h3");
+  titleEl.className = "task-title";
+  titleEl.textContent = task.title;
+
+  headingGroup.append(completeBtn, titleEl);
+
+  const priorityBadge = document.createElement("span");
+  const safePriority = PRIORITIES.includes(task.priority) ? task.priority : "low";
+  priorityBadge.className = `task-priority-badge task-priority-badge--${safePriority}`;
+  priorityBadge.textContent = formatLabel(safePriority);
+
+  topRow.append(headingGroup, priorityBadge);
+
+  const meta = document.createElement("div");
+  meta.className = "task-meta";
+
+  if (task.courseId) {
+    const courseInfo = courseLookup.get(task.courseId);
+    const courseEl = document.createElement("div");
+    courseEl.className = "task-course";
+
+    const dot = document.createElement("span");
+    dot.className = "task-course-dot";
+    dot.style.backgroundColor = courseInfo
+      ? courseInfo.color
+      : "var(--course-color-fallback)";
+
+    const courseName = document.createElement("span");
+    courseName.textContent = courseInfo ? courseInfo.name : "Unknown course";
+
+    courseEl.append(dot, courseName);
+    meta.append(courseEl);
+  }
+
+  const dueInfo = formatDueDate(task.dueDate, isCompleted);
+  const dueEl = document.createElement("div");
+  dueEl.className = "task-due";
+  if (dueInfo.overdue) {
+    dueEl.classList.add("is-overdue");
+  }
+  dueEl.append(
+    createSvgIcon([
+      { tag: "path", attrs: { d: "M8 2v4" } },
+      { tag: "path", attrs: { d: "M16 2v4" } },
+      { tag: "rect", attrs: { width: "18", height: "18", x: "3", y: "4", rx: "2" } },
+      { tag: "path", attrs: { d: "M3 10h18" } }
+    ])
+  );
+  const dueText = document.createElement("span");
+  dueText.textContent = dueInfo.text;
+  dueEl.append(dueText);
+  meta.append(dueEl);
+
+  const footer = document.createElement("div");
+  footer.className = "task-item-footer";
+
+  const statusPill = document.createElement("span");
+  const safeStatus = TASK_STATUSES.includes(task.status) ? task.status : "pending";
+  statusPill.className = `task-status-pill task-status-pill--${safeStatus}`;
+  statusPill.textContent = formatLabel(safeStatus);
+
+  const actions = document.createElement("div");
+  actions.className = "task-actions";
+
+  const editBtn = document.createElement("button");
+  editBtn.type = "button";
+  editBtn.className = "icon-button task-action-btn";
+  editBtn.dataset.id = task.id;
+  editBtn.dataset.action = "edit";
+  editBtn.setAttribute("aria-label", `Edit "${task.title}"`);
+  editBtn.title = "Edit task";
+  editBtn.append(
+    createSvgIcon([
+      { tag: "path", attrs: { d: "M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" } }
+    ])
+  );
+
+  const deleteBtn = document.createElement("button");
+  deleteBtn.type = "button";
+  deleteBtn.className = "icon-button task-action-btn task-action-btn--delete";
+  deleteBtn.dataset.id = task.id;
+  deleteBtn.dataset.action = "delete";
+  deleteBtn.setAttribute("aria-label", `Delete "${task.title}"`);
+  deleteBtn.title = "Delete task";
+  deleteBtn.append(
+    createSvgIcon([
+      { tag: "path", attrs: { d: "M3 6h18" } },
+      { tag: "path", attrs: { d: "M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" } },
+      { tag: "path", attrs: { d: "M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" } },
+      { tag: "line", attrs: { x1: "10", y1: "11", x2: "10", y2: "17" } },
+      { tag: "line", attrs: { x1: "14", y1: "11", x2: "14", y2: "17" } }
+    ])
+  );
+
+  actions.append(editBtn, deleteBtn);
+  footer.append(statusPill, actions);
+
+  item.append(topRow, meta, footer);
+  return item;
+}
 
 function renderTasks() {
-    const tasks = readCollection(STORAGE_KEYS.TASKS);
+  const allTasks = getAll(STORAGE_KEYS.TASKS);
+  const courseLookup = getCourseLookup();
 
-    const courseLookup = getCourseLookup();
+  updateSummary(allTasks);
+  renderNotifications(allTasks);
 
-    updateSummary(tasks);
+  const visibleTasks = getFilteredAndSortedTasks(allTasks, courseLookup);
+  elements.visibleCount.textContent =
+    `${visibleTasks.length} ${visibleTasks.length === 1 ? "task" : "tasks"}`;
 
-    renderNotifications(tasks);
+  elements.taskList.replaceChildren();
+  elements.taskList.classList.toggle("is-list-view", state.viewMode === "list");
 
-    const visibleTasks = getFilteredTasks(
-        tasks,
-        courseLookup
-    );
+  if (visibleTasks.length === 0) {
+    const hasAnyTasks = allTasks.length > 0;
+    elements.emptyTitle.textContent = hasAnyTasks ? "No matching tasks" : "No tasks yet";
+    elements.emptyMessage.textContent = hasAnyTasks
+      ? "No tasks match your current filters or search."
+      : 'No tasks yet. Click "Add task" to create your first task.';
+    elements.emptyAddBtn.hidden = hasAnyTasks;
+    elements.emptyBox.hidden = false;
+    return;
+  }
 
-    elements.taskList.replaceChildren();
+  elements.emptyBox.hidden = true;
+  const fragment = document.createDocumentFragment();
 
-    elements.taskList.dataset.view = state.viewMode;
+  visibleTasks.forEach((task) => {
+    fragment.append(buildTaskItem(task, courseLookup));
+  });
 
-    if (elements.visibleCount) {
-        elements.visibleCount.textContent =
-            `${visibleTasks.length} ${
-                visibleTasks.length === 1 ? "task" : "tasks"
-            }`;
-    }
-
-    if (visibleTasks.length === 0) {
-        elements.emptyBox.hidden = false;
-
-        if (elements.emptyMessage) {
-            elements.emptyMessage.textContent =
-                tasks.length === 0
-                    ? 'No tasks yet. Click "Add task" to create your first task.'
-                    : "No tasks match your current search or filters.";
-        }
-
-        return;
-    }
-
-    elements.emptyBox.hidden = true;
-
-    const fragment = document.createDocumentFragment();
-
-    visibleTasks.forEach(task => {
-        fragment.append(
-            buildTaskCard(task, courseLookup)
-        );
-    });
-
-    elements.taskList.append(fragment);
+  elements.taskList.append(fragment);
 }
-
-/* =========================================================
-   18. COMPLETE TASK
-   FR-TASK-04
-========================================================= */
 
 function completeTask(id) {
-    try {
-        const result = update(
-            STORAGE_KEYS.TASKS,
-            id,
-            { status: "completed" }
-        );
-
-        if (!result) {
-            window.alert("Unable to complete this task.");
-            renderTasks();
-            return;
-        }
-
-        renderTasks();
-
-    } catch (error) {
-        window.alert("Unable to complete this task.");
-        renderTasks();
-    }
+  const updated = update(STORAGE_KEYS.TASKS, id, { status: "completed" });
+  if (!updated) {
+    showFeedback("Could not update task status.", true);
+    return;
+  }
+  renderTasks();
+  showFeedback("Task marked as completed.");
 }
 
-/* =========================================================
-   19. EDIT TASK
-   FR-TASK-03
-========================================================= */
+function startEdit(id, triggerBtn) {
+  const task = getAll(STORAGE_KEYS.TASKS).find((item) => item.id === id);
+  if (!task) {
+    return;
+  }
 
-function startEdit(id, trigger) {
-    const task = readCollection(STORAGE_KEYS.TASKS)
-        .find(item => item.id === id);
+  clearErrors();
+  const preservedCourseId = task.courseId || "";
 
-    if (!task) {
-        window.alert("Task not found.");
-        return;
-    }
+  state.editingId = id;
+  elements.form.title.value = task.title || "";
+  elements.form.dueDate.value = task.dueDate || "";
+  elements.form.priority.value = PRIORITIES.includes(task.priority) ? task.priority : "medium";
+  elements.form.status.value = TASK_STATUSES.includes(task.status) ? task.status : "pending";
 
-    openModal(trigger);
+  elements.modalTitle.textContent = "Edit task";
+  elements.modalSubtitle.textContent = "Update the task details and save your changes.";
+  elements.submitBtn.textContent = "Save changes";
 
-    clearErrors();
-
-    state.editingId = id;
-
-    getField("title").value = task.title || "";
-    getField("dueDate").value = task.dueDate || "";
-    getField("priority").value = task.priority;
-    getField("status").value = task.status;
-    getField("courseId").value = task.courseId || "";
-
-    elements.modalTitle.textContent = "Edit task";
-
-    elements.modalSubtitle.textContent =
-        "Update the task details and save your changes.";
-
-    elements.submitButton.textContent = "Save changes";
-
-    elements.cancelButton.hidden = false;
-
-    getField("title").focus();
+  openModal(triggerBtn, preservedCourseId);
 }
-
-/* =========================================================
-   20. DELETE TASK
-   FR-TASK-05
-========================================================= */
 
 function deleteTask(id) {
-    const confirmed = window.confirm(
-        "Are you sure you want to delete this task?"
-    );
+  const sure = window.confirm("Delete this task?");
+  if (!sure) {
+    return;
+  }
 
-    if (!confirmed) return;
+  const deleted = remove(STORAGE_KEYS.TASKS, id);
+  if (!deleted) {
+    showFeedback("Could not delete task.", true);
+    return;
+  }
 
-    try {
-        const result = remove(STORAGE_KEYS.TASKS, id);
+  if (state.editingId === id) {
+    closeModal();
+  }
 
-        if (!result) {
-            window.alert("Unable to delete this task.");
-            return;
-        }
-
-        if (state.editingId === id) {
-            closeModal();
-        }
-
-        renderTasks();
-
-    } catch (error) {
-        window.alert("Unable to delete this task.");
-    }
+  renderTasks();
+  showFeedback("Task deleted.");
 }
-
-/* =========================================================
-   21. ADD AND UPDATE TASKS
-   FR-TASK-01, FR-TASK-03, FR-TASK-06
-========================================================= */
 
 function handleFormSubmit(event) {
-    event.preventDefault();
+  event.preventDefault();
+  if (state.isSubmitting) {
+    return;
+  }
 
-    if (state.isSubmitting) return;
+  clearErrors();
 
-    clearErrors();
+  const taskData = readForm();
+  const result = validateTask(taskData);
 
-    const taskData = readForm();
-
-    const validation = validateTask(taskData);
-
-    if (!validation.isValid) {
-        showErrors(validation.errors);
-
-        const firstError = Object.keys(validation.errors)[0];
-
-        if (firstError && getField(firstError)) {
-            getField(firstError).focus();
-        }
-
-        return;
+  if (!result.isValid) {
+    showErrors(result.errors);
+    const firstInvalidField = Object.keys(result.errors)[0];
+    if (firstInvalidField && elements.form[firstInvalidField]) {
+      elements.form[firstInvalidField].focus();
     }
+    return;
+  }
 
-    state.isSubmitting = true;
+  state.isSubmitting = true;
+  elements.submitBtn.disabled = true;
 
-    elements.submitButton.disabled = true;
+  const isEditing = Boolean(state.editingId);
+  const saved = isEditing
+    ? update(STORAGE_KEYS.TASKS, state.editingId, taskData)
+    : add(STORAGE_KEYS.TASKS, {
+        ...taskData,
+        createdAt: new Date().toISOString()
+      });
 
-    try {
-        let result;
+  if (!saved) {
+    state.isSubmitting = false;
+    elements.submitBtn.disabled = false;
+    showFeedback("Could not save task. Storage may be unavailable.", true);
+    return;
+  }
 
-        if (state.editingId !== null) {
-            result = update(
-                STORAGE_KEYS.TASKS,
-                state.editingId,
-                taskData
-            );
-        } else {
-            result = add(
-                STORAGE_KEYS.TASKS,
-                {
-                    ...taskData,
-                    createdAt: new Date().toISOString()
-                }
-            );
-        }
-
-        if (!result) {
-            window.alert(
-                "Unable to save your task. Please try again."
-            );
-
-            return;
-        }
-
-        closeModal();
-
-        renderTasks();
-
-    } catch (error) {
-        window.alert(
-            "Something went wrong while saving your task."
-        );
-    } finally {
-        state.isSubmitting = false;
-
-        elements.submitButton.disabled = false;
-    }
+  closeModal();
+  renderTasks();
+  showFeedback(isEditing ? "Task updated." : "Task added.");
 }
 
-/* =========================================================
-   22. LIST AND CARD VIEW
-========================================================= */
+function handleFieldLiveValidation(event) {
+  const field = event.target.name;
+  if (!field) return;
+
+  const input = elements.form[field];
+  if (!input || !input.classList.contains("input-error")) {
+    return;
+  }
+
+  const result = validateTask(readForm());
+  if (!result.errors[field]) {
+    clearFieldError(field);
+  }
+}
 
 function setViewMode(mode) {
-    state.viewMode = mode === "list" ? "list" : "cards";
+  state.viewMode = mode === "list" ? "list" : "cards";
 
-    const isList = state.viewMode === "list";
+  const isList = state.viewMode === "list";
+  elements.viewListBtn.classList.toggle("is-active", isList);
+  elements.viewListBtn.setAttribute("aria-pressed", String(isList));
+  elements.viewCardsBtn.classList.toggle("is-active", !isList);
+  elements.viewCardsBtn.setAttribute("aria-pressed", String(!isList));
 
-    elements.listViewButton.classList.toggle(
-        "is-active",
-        isList
-    );
-
-    elements.cardsViewButton.classList.toggle(
-        "is-active",
-        !isList
-    );
-
-    elements.listViewButton.setAttribute(
-        "aria-pressed",
-        String(isList)
-    );
-
-    elements.cardsViewButton.setAttribute(
-        "aria-pressed",
-        String(!isList)
-    );
-
-    renderTasks();
+  elements.taskList.classList.toggle("is-list-view", isList);
 }
-
-/* =========================================================
-   23. EVENT LISTENERS
-========================================================= */
 
 function bindEvents() {
+  elements.themeToggleBtn.addEventListener("click", toggleTheme);
 
-    // Theme
-    elements.themeToggle.addEventListener(
-        "click",
-        toggleTheme
-    );
+  elements.notificationToggleBtn.addEventListener("click", () => {
+    setNotificationPanelOpen(elements.notificationPanel.hidden);
+  });
 
-    // Notifications
-    elements.notificationToggle.addEventListener(
-        "click",
-        () => {
-            setNotificationPanel(
-                elements.notificationPanel.hidden
-            );
-        }
-    );
+  elements.notificationCloseBtn.addEventListener("click", () => {
+    setNotificationPanelOpen(false);
+  });
 
-    elements.notificationClose.addEventListener(
-        "click",
-        () => setNotificationPanel(false)
-    );
+  document.addEventListener("click", (event) => {
+    if (
+      !elements.notificationPanel.hidden &&
+      !event.target.closest(".tasks-notification-wrap")
+    ) {
+      setNotificationPanelOpen(false);
+    }
+  });
 
-    document.addEventListener("click", event => {
-        if (
-            !elements.notificationPanel.hidden &&
-            !event.target.closest(".tasks-notification-wrap")
-        ) {
-            setNotificationPanel(false);
-        }
-    });
+  elements.openModalBtn.addEventListener("click", () => {
+    resetForm();
+    openModal(elements.openModalBtn);
+  });
 
-    // Add task
-    elements.openModal.addEventListener(
-        "click",
-        () => {
-            resetForm();
-            openModal(elements.openModal);
-        }
-    );
+  elements.emptyAddBtn.addEventListener("click", () => {
+    resetForm();
+    openModal(elements.emptyAddBtn);
+  });
 
-    // Cancel
-    elements.cancelButton.addEventListener(
-        "click",
-        closeModal
-    );
+  elements.cancelBtn.addEventListener("click", closeModal);
 
-    // Close modal
-    elements.modal.addEventListener("click", event => {
-        if (event.target.closest("[data-modal-close]")) {
-            closeModal();
-        }
-    });
+  elements.modal.addEventListener("click", (event) => {
+    if (event.target.closest("[data-modal-close]")) {
+      closeModal();
+    }
+  });
 
-    // Keyboard controls
-    document.addEventListener("keydown", event => {
-        if (event.key === "Escape") {
-            if (!elements.modal.hidden) {
-                closeModal();
-            } else if (!elements.notificationPanel.hidden) {
-                setNotificationPanel(false);
-            }
-        }
-    });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
 
-    // Form submission
-    elements.form.addEventListener(
-        "submit",
-        handleFormSubmit
-    );
+    if (!elements.modal.hidden) {
+      closeModal();
+    } else if (!elements.notificationPanel.hidden) {
+      setNotificationPanelOpen(false);
+    }
+  });
 
-    // Clear validation errors when editing fields
-    [
-        "title",
-        "dueDate",
-        "priority",
-        "status",
-        "courseId"
-    ].forEach(field => {
-        const control = getField(field);
+  elements.form.addEventListener("submit", handleFormSubmit);
+  elements.form.addEventListener("input", handleFieldLiveValidation);
+  elements.form.addEventListener("change", handleFieldLiveValidation);
 
-        const eventName =
-            control.tagName === "SELECT" ? "change" : "input";
+  elements.taskList.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
 
-        control.addEventListener(eventName, () => {
-            control.classList.remove("is-invalid");
+    const { id, action } = button.dataset;
+    if (action === "complete") completeTask(id);
+    if (action === "edit") startEdit(id, button);
+    if (action === "delete") deleteTask(id);
+  });
 
-            control.removeAttribute("aria-invalid");
+  elements.filterStatus.addEventListener("change", (event) => {
+    state.statusFilter = event.target.value;
+    renderTasks();
+  });
 
-            const error = document.getElementById(
-                `error-${field}`
-            );
+  elements.filterPriority.addEventListener("change", (event) => {
+    state.priorityFilter = event.target.value;
+    renderTasks();
+  });
 
-            if (error) error.textContent = "";
-        });
-    });
+  elements.sortTasks.addEventListener("change", (event) => {
+    state.sortBy = event.target.value;
+    renderTasks();
+  });
 
-    // Complete task
-    elements.taskList.addEventListener("change", event => {
-        const checkbox = event.target.closest(
-            'input[data-action="complete"]'
-        );
+  elements.searchInput.addEventListener("input", (event) => {
+    state.searchQuery = event.target.value;
+    renderTasks();
+  });
 
-        if (checkbox && checkbox.checked) {
-            completeTask(checkbox.dataset.id);
-        }
-    });
-
-    // Edit and delete task
-    elements.taskList.addEventListener("click", event => {
-        const button = event.target.closest("button");
-
-        if (!button) return;
-
-        const { id, action } = button.dataset;
-
-        if (action === "edit") {
-            startEdit(id, button);
-        }
-
-        if (action === "delete") {
-            deleteTask(id);
-        }
-    });
-
-    // Status filter
-    elements.statusFilter.addEventListener(
-        "change",
-        event => {
-            state.statusFilter = event.target.value;
-            renderTasks();
-        }
-    );
-
-    // Priority filter
-    elements.priorityFilter.addEventListener(
-        "change",
-        event => {
-            state.priorityFilter = event.target.value;
-            renderTasks();
-        }
-    );
-
-    // Sorting
-    elements.sortSelect.addEventListener(
-        "change",
-        event => {
-            state.sortBy = event.target.value;
-            renderTasks();
-        }
-    );
-
-    // Search
-    elements.searchInput.addEventListener(
-        "input",
-        event => {
-            state.searchQuery = event.target.value;
-            renderTasks();
-        }
-    );
-
-    // View buttons
-    elements.listViewButton.addEventListener(
-        "click",
-        () => setViewMode("list")
-    );
-
-    elements.cardsViewButton.addEventListener(
-        "click",
-        () => setViewMode("cards")
-    );
+  elements.viewListBtn.addEventListener("click", () => setViewMode("list"));
+  elements.viewCardsBtn.addEventListener("click", () => setViewMode("cards"));
 }
 
-/* =========================================================
-   24. INITIALIZE TASK MANAGER
-========================================================= */
-
 function init() {
-    renderNavbar();
-
-    syncTheme();
-
-    fillSelects();
-
-    resetForm();
-
-    bindEvents();
-
-    renderTasks();
+  renderNavbar();
+  syncThemeUI();
+  fillSelects();
+  resetForm();
+  bindEvents();
+  renderTasks();
 }
 
 init();

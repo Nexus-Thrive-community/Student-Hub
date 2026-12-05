@@ -4,6 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Focus Timer | StudentHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
     <link rel="stylesheet" href="../css/base/reset.css">
     <link rel="stylesheet" href="../css/base/variables.css">
     <link rel="stylesheet" href="../css/shared/buttons.css">
@@ -25,18 +28,96 @@
             <p class="eyebrow">Student workspace</p>
             <h1 class="topbar-title">Focus Timer</h1>
           </div>
+
           <div class="topbar-actions">
             <button
-              class="timer-menu-button"
               type="button"
+              id="theme-toggle"
+              class="icon-button"
+              aria-label="Switch to dark theme"
+              aria-pressed="false"
+              title="Toggle theme"
+            >
+              <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+              </svg>
+
+              <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true" hidden>
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2"></path>
+                <path d="M12 20v2"></path>
+                <path d="m4.93 4.93 1.41 1.41"></path>
+                <path d="m17.66 17.66 1.41 1.41"></path>
+                <path d="M2 12h2"></path>
+                <path d="M20 12h2"></path>
+                <path d="m6.34 17.66-1.41 1.41"></path>
+                <path d="m19.07 4.93-1.41 1.41"></path>
+              </svg>
+            </button>
+
+            <div class="timer-notification-wrap">
+              <button
+                type="button"
+                id="notification-toggle"
+                class="icon-button"
+                aria-label="Notifications"
+                aria-expanded="false"
+                aria-controls="notification-panel"
+                title="Notifications"
+              >
+                <svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
+                  <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+                </svg>
+
+                <span id="notification-dot" hidden></span>
+              </button>
+<section
+                id="notification-panel"
+                class="card"
+                aria-label="Notifications"
+                hidden
+              >
+                <div>
+                  <h2>Notifications</h2>
+                  <p id="notification-subtitle">Focus &amp; deadline updates</p>
+                  </div>
+                <button
+                  type="button"
+                  id="notification-close"
+                  class="icon-button"
+                  aria-label="Close notifications"
+                >
+                  <svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </button>
+                <div id="notification-list"></div>
+              </section>
+            </div>
+
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm"
               data-nav-toggle
               aria-expanded="false"
               aria-controls="navbar"
               aria-label="Open navigation menu"
             >
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path d="M4 6h16M4 12h16M4 18h16"></path>
-              </svg>
+              Menu
             </button>
           </div>
         </header>
@@ -81,22 +162,20 @@
                   Ready when you are.
                 </p>
               </section>
-
-              <section class="card timer-settings" aria-labelledby="settings-heading">
+<section class="card timer-settings" aria-labelledby="settings-heading">
                 <div class="card-header">
                   <div>
                     <h2 class="card-title" id="settings-heading">Session lengths</h2>
                     <p class="card-subtitle">Choose a duration in minutes.</p>
                   </div>
                 </div>
-
                 <form class="form timer-settings-form" id="timer-settings-form">
                   <div class="form-group">
                     <label class="form-label" for="focus-minutes">Focus</label>
                     <div class="timer-input-wrap">
                       <input class="form-input" id="focus-minutes" name="focus" type="number" min="1" max="180" step="1" required>
                       <span aria-hidden="true">min</span>
-                    </div>
+              </div>
                   </div>
                   <div class="form-group">
                     <label class="form-label" for="short-break-minutes">Short break</label>
@@ -134,4 +213,4 @@
       </div>
     </div>
   </body>
-</html>
+</html>        
