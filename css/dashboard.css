@@ -1,0 +1,333 @@
+/* ==========================================================================
+   StudentHub - dashboard.css
+   Owner: Mesay
+   Purpose: Styles for the Dashboard only. Every rule is scoped under
+            .dashboard-page. Colours, fonts and spacing come from
+            variables.css. Cards and buttons use the shared classes.
+   ========================================================================== */
+
+/* Top bar buttons and notification panel
+   -------------------------------------------------------------------------- */
+.dashboard-page .topbar-actions {
+  position: relative;
+}
+
+.dashboard-page .topbar-actions .icon-button {
+  position: relative;
+  width: 44px;
+  height: 44px;
+}
+
+.dashboard-page .action-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.dashboard-page .icon-sun,
+.dark .dashboard-page .icon-moon {
+  display: none;
+}
+
+.dark .dashboard-page .icon-sun {
+  display: block;
+}
+
+.dashboard-page .notification-dot {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--radius-round);
+  background: var(--course-color-4);
+}
+
+.dashboard-page .notification-panel {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  width: min(320px, calc(100vw - var(--space-8)));
+  max-height: 60vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-elevated);
+}
+
+.dashboard-page .notification-panel .empty-state {
+  margin-top: var(--space-3);
+}
+
+/* 1. Greeting banner
+   -------------------------------------------------------------------------- */
+.dashboard-page .hero {
+  padding: var(--space-8) var(--space-6);
+  border-radius: var(--radius-3xl);
+  background: linear-gradient(115deg, var(--primary), var(--primary-2));
+  color: var(--sidebar-text);
+  box-shadow: var(--shadow-card);
+}
+
+.dashboard-page .hero-date {
+  display: inline-block;
+  margin-bottom: var(--space-4);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--sidebar-text) 16%, transparent);
+  font-size: var(--font-size-md-sm);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.dashboard-page .hero-title {
+  color: var(--sidebar-text);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-extrabold);
+}
+
+.dashboard-page .hero-text {
+  margin-top: var(--space-2);
+  font-size: var(--font-size-base);
+}
+
+/* 2. Stat cards: two columns on phones, four on desktop
+   -------------------------------------------------------------------------- */
+.dashboard-page .dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+/* Lets the cards of both sections share one grid */
+.dashboard-page #task-counts,
+.dashboard-page #course-count,
+.dashboard-page .section-content {
+  display: contents;
+}
+
+.dashboard-page .stat-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.dashboard-page .stat-mark {
+  flex-shrink: 0;
+  width: var(--space-2);
+  height: var(--space-10);
+  border-radius: var(--radius-pill);
+  background: var(--accent, var(--primary));
+}
+
+.dashboard-page .stat-body {
+  min-width: 0;
+}
+
+.dashboard-page .stat-label,
+.dashboard-page .stat-note {
+  color: var(--muted);
+  font-size: var(--font-size-md);
+}
+
+.dashboard-page .stat-number {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-extrabold);
+  line-height: 1.2;
+}
+
+.dashboard-page #task-counts .empty-state {
+  grid-column: 1 / -1;
+  background: var(--surface);
+}
+
+.dashboard-page #course-count .empty-state {
+  grid-column: 1 / -1;
+  background: var(--surface);
+}
+
+/* 3. Main areas: one column on phones, two on desktop
+   -------------------------------------------------------------------------- */
+.dashboard-page .dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.dashboard-page .card-header .text-button {
+  flex-shrink: 0;
+}
+
+/* 4. Lists: deadlines and sessions
+   -------------------------------------------------------------------------- */
+.dashboard-page .item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+}
+
+.dashboard-page .item + .item {
+  border-top: 1px solid var(--line);
+}
+
+.dashboard-page .item-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.dashboard-page .item-title {
+  overflow-wrap: anywhere;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+.dashboard-page .item-meta {
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font-size: var(--font-size-md);
+}
+
+.dashboard-page .date-badge {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-12);
+  height: var(--space-12);
+  border-radius: var(--radius-md);
+  background: var(--primary-soft);
+  line-height: 1.2;
+}
+
+.dashboard-page .date-day {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.dashboard-page .date-month {
+  color: var(--muted);
+  font-size: var(--font-size-md-sm);
+  text-transform: uppercase;
+}
+
+.dashboard-page .pill {
+  flex-shrink: 0;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  background: color-mix(
+    in srgb,
+    var(--accent, var(--primary)) 14%,
+    transparent
+  );
+  color: color-mix(in srgb, var(--accent, var(--primary)) 55%, var(--text));
+  font-size: var(--font-size-md-sm);
+  font-weight: var(--font-weight-bold);
+  text-transform: capitalize;
+}
+
+.dashboard-page .priority-high,
+.dashboard-page .overdue {
+  --accent: var(--course-color-4);
+}
+
+.dashboard-page .priority-medium {
+  --accent: var(--course-color-3);
+}
+
+.dashboard-page .priority-low {
+  --accent: var(--teal);
+}
+
+.dashboard-page .pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-1);
+}
+
+.dashboard-page .session-time {
+  flex-shrink: 0;
+  min-width: var(--space-12);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+}
+
+.dashboard-page .session-time span {
+  display: block;
+  color: var(--muted);
+  font-weight: var(--font-weight-regular);
+}
+
+/* 5. Completion ring. dashboard.js sets --progress (0 to 100)
+   -------------------------------------------------------------------------- */
+.dashboard-page .ring {
+  display: grid;
+  place-items: center;
+  width: 160px;
+  height: 160px;
+  margin: var(--space-4) auto;
+  border-radius: var(--radius-round);
+  background: conic-gradient(
+    var(--primary) calc(var(--progress, 0) * 1%),
+    var(--line) 0
+  );
+}
+
+.dashboard-page .ring-center {
+  display: grid;
+  place-content: center;
+  width: 124px;
+  height: 124px;
+  border-radius: var(--radius-round);
+  background: var(--surface);
+  text-align: center;
+}
+
+.dashboard-page .ring-value {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-extrabold);
+  line-height: 1.1;
+}
+
+.dashboard-page .ring-label,
+.dashboard-page .ring-summary {
+  color: var(--muted);
+  font-size: var(--font-size-md);
+}
+
+.dashboard-page .ring-summary {
+  text-align: center;
+}
+
+/* 6. Wider screens (same breakpoint as responsive.css)
+   -------------------------------------------------------------------------- */
+@media (min-width: 1024px) {
+  .dashboard-page .dashboard-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .dashboard-page #task-counts .empty-state {
+    grid-column: span 3;
+  }
+
+  .dashboard-page #course-count .empty-state {
+    grid-column: span 1;
+  }
+
+  .dashboard-page .dashboard-grid {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  .dashboard-page #todays-sessions {
+    grid-column: 1 / -1;
+  }
+}
+
+/* 7. Dark mode: lighten the card links so they stay readable
+   -------------------------------------------------------------------------- */
+.dark .dashboard-page .text-button {
+  color: color-mix(in srgb, var(--primary-2) 55%, var(--text));
+}
