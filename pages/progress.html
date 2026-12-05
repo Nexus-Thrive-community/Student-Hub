@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Progress Summary | StudentHub</title>
+
+  <!-- Shared styles -->
+  <link rel="stylesheet" href="../css/base/reset.css">
+  <link rel="stylesheet" href="../css/base/variables.css">
+  <link rel="stylesheet" href="../css/shared/buttons.css">
+  <link rel="stylesheet" href="../css/shared/cards.css">
+  <link rel="stylesheet" href="../css/shared/forms.css">
+  <link rel="stylesheet" href="../css/shared/navbar.css">
+  <link rel="stylesheet" href="../css/main.css">
+
+  <!-- Progress page styles -->
+  <link rel="stylesheet" href="../css/progress.css">
+
+  <!-- Shared responsive styles -->
+  <link rel="stylesheet" href="../css/shared/responsive.css">
+</head>
+
+<body class="progress-page">
+
+  <!-- APP SHELL -->
+  <div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="navbar"></aside>
+
+    <!-- MAIN APPLICATION AREA -->
+    <div class="app-main">
+
+      <!-- TOP NAVIGATION -->
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Student workspace</p>
+          <h1 class="topbar-title">Progress</h1>
+        </div>
+      </header>
+
+      <!-- PAGE CONTENT -->
+      <main class="page">
+
+        <div class="container">
+
+          <!-- PAGE INTRODUCTION -->
+          <section class="page-header">
+            <p class="progress-eyebrow">YOUR ACADEMIC MOMENTUM</p>
+
+            <h2>Progress Summary</h2>
+
+            <p class="page-description">
+              See how small, consistent efforts are adding up
+              across your week.
+            </p>
+          </section>
+
+
+          <!-- PROGRESS DASHBOARD -->
+          <div class="progress-dashboard">
+
+
+            <!-- ==========================================
+                 A. OVERALL TASK COMPLETION
+            =========================================== -->
+
+            <section
+              class="progress-card overall-card"
+              aria-labelledby="overall-heading"
+            >
+
+              <div class="overall-content">
+
+                <div class="overall-information">
+
+                  <p class="overall-eyebrow">THIS SEMESTER</p>
+
+                  <h2 id="overall-heading">
+                    Overall task completion
+                  </h2>
+
+                  <p class="overall-description">
+                    You're making steady progress. Keep up
+                    your weekly rhythm.
+                  </p>
+
+                  <div class="overall-main-stats">
+
+                    <div class="overall-percentage">
+                      <span id="overall-completion-percent">0%</span>
+                    </div>
+
+                    <div class="overall-small-stats">
+
+                      <div>
+                        <strong id="overall-completed-tasks">0</strong>
+                        <span>completed</span>
+                      </div>
+
+                      <div>
+                        <strong id="overall-pending-tasks">0</strong>
+                        <span>pending</span>
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                  <p class="overall-total">
+                    <span id="overall-total-tasks">0</span>
+                    total tasks
+                  </p>
+
+                </div>
+
+
+                <!-- CIRCULAR PROGRESS -->
+
+                <div
+                  class="completion-ring"
+                  id="completion-ring-container"
+                  role="img"
+                  aria-label="Task completion percentage"
+                >
+
+                  <svg viewBox="0 0 120 120">
+
+                    <circle
+                      class="ring-track"
+                      cx="60"
+                      cy="60"
+                      r="48"
+                    ></circle>
+
+                    <circle
+                      class="ring-progress"
+                      id="completion-ring"
+                      cx="60"
+                      cy="60"
+                      r="48"
+                    ></circle>
+
+                  </svg>
+
+                  <div class="ring-center">
+
+                    <strong id="ring-percentage">0%</strong>
+
+                    <span>on track</span>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </section>
+
+
+            <!-- ==========================================
+                 B. CURRENT STUDY STREAK
+            =========================================== -->
+
+            <section
+              class="progress-card streak-card"
+              aria-labelledby="streak-heading"
+            >
+
+              <div class="streak-icon" aria-hidden="true">
+                ↗
+              </div>
+
+              <h2 id="streak-heading">Current study streak</h2>
+
+              <p class="streak-caption">Keep your momentum going</p>
+
+              <div class="streak-number">
+
+                <strong id="streak-days">0</strong>
+
+                <span id="streak-unit">days</span>
+
+              </div>
+
+              <p class="streak-detail" id="streak-detail">
+                Start your study streak today.
+              </p>
+
+              <div
+                class="streak-weekdays"
+                id="streak-weekdays"
+                aria-label="Study activity over the last seven days"
+              >
+
+                <div class="weekday" data-day="Mon">
+                  <span>M</span>
+                </div>
+
+                <div class="weekday" data-day="Tue">
+                  <span>T</span>
+                </div>
+
+                <div class="weekday" data-day="Wed">
+                  <span>W</span>
+                </div>
+
+                <div class="weekday" data-day="Thu">
+                  <span>T</span>
+                </div>
+
+                <div class="weekday" data-day="Fri">
+                  <span>F</span>
+                </div>
+
+                <div class="weekday" data-day="Sat">
+                  <span>S</span>
+                </div>
+
+                <div class="weekday" data-day="Sun">
+                  <span>S</span>
+                </div>
+
+              </div>
+
+            </section>
+
+
+            <!-- ==========================================
+                 C. WEEKLY PRODUCTIVITY
+            =========================================== -->
+
+            <section
+              class="progress-card productivity-card"
+              aria-labelledby="productivity-heading"
+            >
+
+              <div class="progress-card-header">
+
+                <div>
+                  <h2 id="productivity-heading">
+                    Weekly productivity
+                  </h2>
+
+                  <p>Focused minutes by day</p>
+                </div>
+
+                <span class="weekly-badge" id="weekly-total">
+                  This week
+                </span>
+
+              </div>
+
+              <div
+                class="weekly-chart"
+                id="weekly-chart"
+                aria-label="Daily focused study minutes for the last seven days"
+              >
+
+                <!-- Chart bars will be generated by JavaScript -->
+
+              </div>
+
+            </section>
+
+
+            <!-- ==========================================
+                 D. STUDY SESSIONS
+            =========================================== -->
+
+            <section
+              class="progress-card sessions-card"
+              aria-labelledby="sessions-heading"
+            >
+
+              <div class="progress-card-header">
+
+                <div>
+                  <h2 id="sessions-heading">Study sessions</h2>
+
+                  <p>This week at a glance</p>
+                </div>
+
+              </div>
+
+
+              <div class="sessions-grid">
+
+                <!-- Total focus time -->
+
+                <article class="session-stat">
+
+                  <span class="session-stat-icon">
+                    ◷
+                  </span>
+
+                  <strong id="sessions-total-time">0 min</strong>
+
+                  <span>Total focus time</span>
+
+                </article>
+
+
+                <!-- Planned sessions -->
+
+                <article class="session-stat">
+
+                  <span class="session-stat-icon">
+                    ◎
+                  </span>
+
+                  <strong id="sessions-planned">0</strong>
+
+                  <span>Sessions planned</span>
+
+                </article>
+
+
+                <!-- Average duration -->
+
+                <article class="session-stat">
+
+                  <span class="session-stat-icon">
+                    ↗
+                  </span>
+
+                  <strong id="sessions-average-duration">0 min</strong>
+
+                  <span>Average session</span>
+
+                </article>
+
+
+                <!-- Total completed sessions -->
+
+                <article class="session-stat">
+
+                  <span class="session-stat-icon">
+                    ✓
+                  </span>
+
+                  <strong id="sessions-total">0</strong>
+
+                  <span>Sessions completed</span>
+
+                </article>
+
+              </div>
+
+            </section>
+
+
+            <!-- ==========================================
+                 E. COURSE PROGRESS
+            =========================================== -->
+
+            <section
+              class="progress-card course-card"
+              aria-labelledby="course-heading"
+            >
+
+              <div class="progress-card-header">
+
+                <div>
+                  <h2 id="course-heading">Course progress</h2>
+
+                  <p>Completion across active courses</p>
+                </div>
+
+              </div>
+
+
+              <div
+                class="course-progress-list"
+                id="course-progress-container"
+                aria-live="polite"
+              >
+
+                <!-- Course progress items generated by JavaScript -->
+
+              </div>
+
+
+              <div
+                class="course-empty-state"
+                id="course-progress-empty"
+                hidden
+              >
+
+                <p>
+                  No course progress available yet.
+                  Link your tasks to courses to see your progress.
+                </p>
+
+              </div>
+
+            </section>
+
+
+            <!-- ==========================================
+                 F. WEEKLY INSIGHT
+            =========================================== -->
+
+            <section
+              class="progress-card insight-card"
+              aria-labelledby="insight-heading"
+            >
+
+              <div class="insight-content">
+
+                <div>
+
+                  <p class="insight-eyebrow">
+                    WEEKLY INSIGHT
+                  </p>
+
+                  <h2 id="insight-heading">
+                    Your week in review
+                  </h2>
+
+                </div>
+
+
+                <div class="insight-icon" aria-hidden="true">
+                  ◎
+                </div>
+
+              </div>
+
+
+              <p
+                class="insight-text"
+                id="insight-text"
+                aria-live="polite"
+              >
+                Your weekly insights will appear here
+                as you complete tasks and study sessions.
+              </p>
+
+            </section>
+
+
+          </div>
+          <!-- END PROGRESS DASHBOARD -->
+
+        </div>
+
+      </main>
+
+    </div>
+
+  </div>
+
+
+  <!-- PROGRESS PAGE JAVASCRIPT -->
+  <script type="module" src="../js/progress.js"></script>
+
+</body>
+</html>
