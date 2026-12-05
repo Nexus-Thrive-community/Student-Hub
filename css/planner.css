@@ -12,33 +12,49 @@
 
 .planner-page .page-content {
     min-width: 0;
-    padding: var(--space-6);
+    padding: 0;
+}
+/* Spacing for planner content below the header */
+.planner-page .planner-intro,
+.planner-page .planner-card {
+    margin-left: var(--space-6);
+    margin-right: var(--space-6);
 }
 
 /* =====================================================
    PAGE HEADER
 ===================================================== */
 
+/* PAGE HEADER — matches Courses page */
 .planner-page .planner-topbar {
-    padding: var(--space-5);
-    margin-bottom: var(--space-8);
-    background: var(--surface);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: var(--topbar-height);
+    padding: var(--space-2) var(--space-6);
+    margin-bottom: 0;
+    background-color: var(--bg);
     border-bottom: 1px solid var(--line);
 }
 
 .planner-page .workspace-label {
+    font-size: var(--font-size-md-sm);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     color: var(--muted);
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-bold);
-    letter-spacing: 1.5px;
 }
 
 .planner-page .planner-topbar h2 {
-    margin-top: var(--space-1);
-    font-family: var(--font-heading);
-    font-size: var(--font-size-xl);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.25;
+    margin-top: 0;
 }
-
 /* =====================================================
    INTRODUCTION
 ===================================================== */
@@ -48,6 +64,7 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--space-4);
+    margin-top: var(--space-6);
     margin-bottom: var(--space-8);
 }
 
@@ -61,8 +78,8 @@
 
 .planner-page .planner-intro h1 {
     font-family: var(--font-heading);
-    font-size: var(--font-size-display);
-    font-weight: var(--font-weight-extrabold);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
 }
 
 .planner-page .intro-description {
@@ -562,6 +579,11 @@
     color: var(--text);
     font-size: var(--font-size-xl);
     cursor: pointer;
+}
+.planner-page .notification-btn svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
 }
 
 .planner-page .header-icon-btn:hover {
