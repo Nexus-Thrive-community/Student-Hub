@@ -39,6 +39,67 @@
           <p class="eyebrow">Student workspace</p>
           <h1 class="topbar-title">Progress</h1>
         </div>
+        <div class="header-actions">
+          <button
+            type="button"
+            class="header-icon-btn"
+            id="theme-toggle"
+            aria-label="Toggle dark mode"
+            title="Toggle dark mode"
+          >
+            <span id="theme-icon">☾</span>
+          </button>
+          <div class="tasks-notification-wrap">
+            <button
+              type="button"
+              class="header-icon-btn notification-btn icon-button tasks-notification-btn"
+              id="notification-btn"
+              aria-label="Notifications"
+              aria-expanded="false"
+              aria-controls="notification-panel"
+              title="Notifications"
+            >
+              <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
+                <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+              </svg>
+              <span id="notification-dot" class="notification-dot" hidden></span>
+            </button>
+            <section
+              id="notification-panel"
+              class="card tasks-notification-panel"
+              aria-label="Task deadline notifications"
+              hidden
+            >
+              <div class="tasks-notification-header">
+                <div>
+                  <h2 class="tasks-notification-title">Notifications</h2>
+                  <p class="tasks-notification-subtitle">
+                    Upcoming &amp; overdue deadlines
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  id="notification-close"
+                  class="icon-button tasks-notification-close"
+                  aria-label="Close notifications"
+                >
+                  <svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </button>
+              </div>
+              <div id="notification-list" class="tasks-notification-list"></div>
+            </section>
+          </div>
+        </div>
       </header>
 
       <!-- PAGE CONTENT -->

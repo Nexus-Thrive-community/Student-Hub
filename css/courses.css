@@ -1,5 +1,102 @@
 /* Course Manager page */
 
+.courses-page .courses-topbar-actions {
+  gap: var(--space-3);
+}
+
+.courses-page .courses-topbar-icon-btn {
+  position: relative;
+  width: 42px;
+  height: 42px;
+}
+
+.courses-page .courses-topbar-icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.courses-page .courses-notification-wrap {
+  position: relative;
+}
+
+.courses-page .courses-notification-dot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--surface);
+  border-radius: var(--radius-round);
+  background: #ed667a;
+}
+
+.courses-page .courses-notification-panel {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + var(--space-3));
+  right: 0;
+  width: min(360px, calc(100vw - 30px));
+  max-height: 420px;
+  overflow-y: auto;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.courses-page .courses-notification-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.courses-page .courses-notification-title {
+  margin: 0 0 var(--space-1);
+  font-size: var(--font-size-lg);
+}
+
+.courses-page .courses-notification-subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--font-size-md);
+}
+
+.courses-page .courses-notification-close {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  background: transparent;
+}
+
+.courses-page .courses-notification-close svg {
+  width: 20px;
+  height: 20px;
+}
+
+.courses-page .courses-notification-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+}
+
+.courses-page .courses-notification-item {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+}
+
+.courses-page .courses-notification-item p {
+  margin: 0;
+}
+
 .courses-page .page-description,
 .courses-page .section-heading p {
   color: var(--muted);

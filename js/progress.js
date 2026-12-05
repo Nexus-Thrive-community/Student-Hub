@@ -4,6 +4,7 @@
 // ==========================================================
 
 // Import shared storage functions and storage keys.
+import { renderNavbar } from "./shared/navbar.js";
 import { getAll } from "./shared/storage.js";
 import { STORAGE_KEYS } from "./shared/constants.js";
 
@@ -29,6 +30,105 @@ function getProgressData() {
     plannedSessions: getAll(STORAGE_KEYS.SESSIONS),
     focusRecords: getAll(STORAGE_KEYS.FOCUS)
   };
+}
+
+function getTaskDueDateDifference(value) {
+  const parsedDate = parseLocalDate(value);
+  if (!parsedDate) {
+    return null;
+  }
+
+  const dueDate = new Date(
+    parsedDate.getFullYear(),
+    parsedDate.getMonth(),
+    parsedDate.getDate()
+  );
+  const now = new Date();
+  const today = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate()
+  );
+
+  return Math.round((dueDate.getTime() - today.getTime()) / 86400000);
+}
+
+function buildTaskNotifications(tasks) {
+  const notifications = [];
+
+  (Array.isArray(tasks) ? tasks : []).forEach(task => {
+    if (!task || task.status === "completed") {
+      return;
+    }
+
+    const difference = getTaskDueDateDifference(task.dueDate);
+    if (difference === null) {
+      return;
+    }
+
+    if (difference < 0) {
+      notifications.push({
+        title: "Overdue",
+        message: `${task.title} is overdue.`,
+        order: difference
+      });
+    } else if (difference === 0) {
+      notifications.push({
+        title: "Due today",
+        message: `${task.title} is due today.`,
+        order: 0
+      });
+    } else if (difference <= 3) {
+      notifications.push({
+        title: "Upcoming",
+        message: `${task.title} is due in ${difference} ${
+          difference === 1 ? "day" : "days"
+        }.`,
+        order: difference
+      });
+    }
+  });
+
+  return notifications.sort((first, second) => first.order - second.order);
+}
+
+function renderTaskNotifications(tasks) {
+  const notifications = buildTaskNotifications(tasks);
+  const notificationDot = getElement("notification-dot");
+  const notificationList = getElement("notification-list");
+
+  notificationDot.hidden = notifications.length === 0;
+  notificationList.replaceChildren();
+
+  if (notifications.length === 0) {
+    const message = document.createElement("p");
+    message.textContent = "No upcoming or overdue tasks.";
+    notificationList.append(message);
+    return;
+  }
+
+  const fragment = document.createDocumentFragment();
+  notifications.forEach(notification => {
+    const item = document.createElement("div");
+    const title = document.createElement("strong");
+    const message = document.createElement("p");
+
+    item.className = "tasks-notification-item";
+    title.textContent = notification.title;
+    message.textContent = notification.message;
+    item.append(title, message);
+    fragment.append(item);
+  });
+
+  notificationList.append(fragment);
+}
+
+function setNotificationPanel(open) {
+  const notificationPanel = getElement("notification-panel");
+  const notificationToggle = getElement("notification-btn");
+
+  notificationPanel.hidden = !open;
+  notificationToggle.setAttribute("aria-expanded", String(open));
 }
 
 // Match the timer's YYYY-MM-DD local-date field; UTC formatting could shift
@@ -441,8 +541,49 @@ function renderWeeklyInsight(focusRecords, weeklyData) {
   setText("insight-text", insight);
 }
 
+function initializeHeaderActions(tasks) {
+  const themeToggle = getElement("theme-toggle");
+  const themeIcon = getElement("theme-icon");
+  const notificationButton = getElement("notification-btn");
+  const notificationPanel = getElement("notification-panel");
+  const notificationClose = getElement("notification-close");
+
+  renderTaskNotifications(tasks);
+
+  themeToggle.addEventListener("click", () => {
+    document.documentElement.classList.toggle("dark");
+    const isDark = document.documentElement.classList.contains("dark");
+    themeIcon.textContent = isDark ? "☀" : "☾";
+  });
+
+  notificationButton.addEventListener("click", () => {
+    setNotificationPanel(notificationPanel.hidden);
+  });
+
+  notificationClose.addEventListener("click", () => {
+    setNotificationPanel(false);
+  });
+
+  document.addEventListener("click", event => {
+    if (
+      !notificationPanel.hidden &&
+      !event.target.closest(".tasks-notification-wrap")
+    ) {
+      setNotificationPanel(false);
+    }
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !notificationPanel.hidden) {
+      setNotificationPanel(false);
+    }
+  });
+}
+
 function initializeProgressPage() {
+  renderNavbar();
   const data = getProgressData();
+  initializeHeaderActions(data.tasks);
   const completedFocus = getCompletedFocusRecords(data.focusRecords);
 
   // Render each existing section from the same storage snapshot so their
