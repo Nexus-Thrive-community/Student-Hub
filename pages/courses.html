@@ -27,6 +27,119 @@
             <p class="eyebrow">Student workspace</p>
             <h1 class="topbar-title">My Courses</h1>
           </div>
+          <div class="topbar-actions courses-topbar-actions">
+            <button
+              class="icon-button courses-topbar-icon-btn"
+              type="button"
+              id="theme-toggle"
+              aria-label="Switch to dark theme"
+              aria-pressed="false"
+              title="Toggle theme"
+            >
+              <svg
+                id="theme-icon-moon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+              </svg>
+              <svg
+                id="theme-icon-sun"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                hidden
+              >
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2"></path>
+                <path d="M12 20v2"></path>
+                <path d="m4.93 4.93 1.41 1.41"></path>
+                <path d="m17.66 17.66 1.41 1.41"></path>
+                <path d="M2 12h2"></path>
+                <path d="M20 12h2"></path>
+                <path d="m6.34 17.66-1.41 1.41"></path>
+                <path d="m19.07 4.93-1.41 1.41"></path>
+              </svg>
+            </button>
+
+            <div class="courses-notification-wrap">
+              <button
+                class="icon-button courses-topbar-icon-btn courses-notification-btn"
+                type="button"
+                id="notification-toggle"
+                aria-label="Notifications"
+                aria-expanded="false"
+                aria-controls="notification-panel"
+                title="Notifications"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
+                  <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+                </svg>
+                <span
+                  class="courses-notification-dot"
+                  id="notification-dot"
+                  hidden
+                ></span>
+              </button>
+
+              <section
+                class="courses-notification-panel"
+                id="notification-panel"
+                aria-label="Task deadline notifications"
+                hidden
+              >
+                <div class="courses-notification-header">
+                  <div>
+                    <h2 class="courses-notification-title">Notifications</h2>
+                    <p class="courses-notification-subtitle">
+                      Upcoming &amp; overdue deadlines
+                    </p>
+                  </div>
+                  <button
+                    class="icon-button courses-notification-close"
+                    type="button"
+                    id="notification-close"
+                    aria-label="Close notifications"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <line x1="18" y1="6" x2="6" y2="18"></line>
+                      <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                  </button>
+                </div>
+                <div
+                  class="courses-notification-list"
+                  id="notification-list"
+                ></div>
+              </section>
+            </div>
+          </div>
         </header>
 
         <main class="page">
