@@ -22,6 +22,7 @@ import {
 } from "./shared/constants.js";
 
 import { validateTask } from "./shared/validators.js";
+import { buildTaskNotifications } from "./shared/task-notifications.js";
 
 /* =========================================================
    1. STATE
@@ -456,47 +457,8 @@ function updateSummary(tasks) {
    13. NOTIFICATIONS
 ========================================================= */
 
-function buildNotifications(tasks) {
-    const notifications = [];
-
-    tasks.forEach(task => {
-        if (task.status === "completed") return;
-
-        const difference = getDayDifference(task.dueDate);
-
-        if (difference === null) return;
-
-        if (difference < 0) {
-            notifications.push({
-                type: "overdue",
-                title: "Overdue",
-                message: `${task.title} is overdue.`,
-                order: difference
-            });
-        } else if (difference === 0) {
-            notifications.push({
-                type: "today",
-                title: "Due today",
-                message: `${task.title} is due today.`,
-                order: 0
-            });
-        } else if (difference <= 3) {
-            notifications.push({
-                type: "upcoming",
-                title: "Upcoming",
-                message: `${task.title} is due in ${difference} ${
-                    difference === 1 ? "day" : "days"
-                }.`,
-                order: difference
-            });
-        }
-    });
-
-    return notifications.sort((a, b) => a.order - b.order);
-}
-
 function renderNotifications(tasks) {
-    const notifications = buildNotifications(tasks);
+    const notifications = buildTaskNotifications(tasks);
 
     elements.notificationDot.hidden =
         notifications.length === 0;

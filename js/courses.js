@@ -10,10 +10,104 @@ import {
 import { STORAGE_KEYS } from "./shared/constants.js";
 
 import { validateCourse } from "./shared/validators.js";
+import { buildTaskNotifications } from "./shared/task-notifications.js";
 
 
 // Render the shared navigation.
 renderNavbar();
+
+const themeToggle = document.querySelector("#theme-toggle");
+const moonIcon = document.querySelector("#theme-icon-moon");
+const sunIcon = document.querySelector("#theme-icon-sun");
+const notificationToggle = document.querySelector("#notification-toggle");
+const notificationDot = document.querySelector("#notification-dot");
+const notificationPanel = document.querySelector("#notification-panel");
+const notificationClose = document.querySelector("#notification-close");
+const notificationList = document.querySelector("#notification-list");
+
+function updateThemeToggle(isDark) {
+  moonIcon.toggleAttribute("hidden", isDark);
+  sunIcon.toggleAttribute("hidden", !isDark);
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+  themeToggle.setAttribute(
+    "aria-label",
+    isDark ? "Switch to light theme" : "Switch to dark theme"
+  );
+}
+
+updateThemeToggle(document.documentElement.classList.contains("dark"));
+
+themeToggle.addEventListener("click", () => {
+  const isDark = document.documentElement.classList.toggle("dark");
+  updateThemeToggle(isDark);
+});
+
+function renderNotifications() {
+  const notifications = buildTaskNotifications(getAll(STORAGE_KEYS.TASKS));
+
+  notificationDot.hidden = notifications.length === 0;
+  notificationList.replaceChildren();
+
+  if (notifications.length === 0) {
+    const message = document.createElement("p");
+    message.textContent = "No upcoming or overdue tasks.";
+    notificationList.append(message);
+    return;
+  }
+
+  const fragment = document.createDocumentFragment();
+
+  notifications.forEach(notification => {
+    const item = document.createElement("div");
+    item.className = "courses-notification-item";
+
+    const title = document.createElement("strong");
+    title.textContent = notification.title;
+
+    const message = document.createElement("p");
+    message.textContent = notification.message;
+
+    item.append(title, message);
+    fragment.append(item);
+  });
+
+  notificationList.append(fragment);
+}
+
+function setNotificationPanel(open) {
+  notificationPanel.hidden = !open;
+  notificationToggle.setAttribute("aria-expanded", String(open));
+}
+
+notificationToggle.addEventListener("click", () => {
+  setNotificationPanel(notificationPanel.hidden);
+});
+
+notificationClose.addEventListener("click", () => {
+  setNotificationPanel(false);
+});
+
+document.addEventListener("click", event => {
+  if (
+    !notificationPanel.hidden &&
+    !event.target.closest(".courses-notification-wrap")
+  ) {
+    setNotificationPanel(false);
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !notificationPanel.hidden) {
+    setNotificationPanel(false);
+    notificationToggle.focus();
+  }
+});
+
+window.addEventListener("storage", event => {
+  if (event.key === STORAGE_KEYS.TASKS || event.key === null) {
+    renderNotifications();
+  }
+});
 
 
 // Get HTML elements.
@@ -364,4 +458,5 @@ codeInput.addEventListener("input", () => {
 
 
 // Initial page load.
+renderNotifications();
 renderCourses();
