@@ -4,8 +4,9 @@
    Purpose: Styles scoped strictly under .tasks-page for pages/tasks.html.
    Rules:   - Every selector starts with .tasks-page.
             - Use only design tokens from variables.css (no raw colors/fonts).
-            - Global shell (.app-shell, .app-main, .page, .container, .topbar)
-              lives in main.css and responsive.css.
+            - Global shell (.app-shell, .app-main, .topbar, .page, .container,
+              .empty-state, .no-scroll) and breakpoints live in main.css,
+              navbar.css, and responsive.css.
    ========================================================================== */
 
 /* Keep topbar layered above page cards for the notification dropdown */
@@ -15,6 +16,14 @@
 
 .tasks-page .tasks-topbar-title {
   min-width: 0;
+}
+
+.tasks-page .topbar-title {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.25;
+  color: var(--text);
 }
 
 .tasks-page .topbar-actions .icon-button svg {
@@ -66,6 +75,7 @@
 }
 
 .tasks-page .tasks-notification-title {
+  display: block;
   color: var(--text);
   font-family: var(--font-heading);
   font-size: var(--font-size-lg);
@@ -147,6 +157,30 @@
   margin-inline: 0;
 }
 
+/* Page header (reuses .page-header from main.css) */
+.tasks-page .tasks-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: 0;
+}
+
+.tasks-page .tasks-hero-copy {
+  min-width: 0;
+}
+
+.tasks-page .tasks-add-trigger {
+  width: 100%;
+}
+
+.tasks-page .tasks-btn-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
 /* Status feedback banner */
 .tasks-page .tasks-feedback:not([hidden]) {
   display: flex;
@@ -165,45 +199,6 @@
   border-color: color-mix(in srgb, var(--course-color-4) 35%, transparent);
   background-color: color-mix(in srgb, var(--course-color-4) 12%, transparent);
   color: var(--course-color-4);
-}
-
-/* Page header (matches Course Manager alignment & scale) */
-.tasks-page .tasks-hero {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-4);
-}
-
-.tasks-page .tasks-hero-copy {
-  display: grid;
-  gap: var(--space-1);
-  min-width: 0;
-}
-
-.tasks-page .tasks-title {
-  color: var(--text);
-  font-family: var(--font-heading);
-  font-size: var(--font-size-2xl);
-  font-weight: var(--font-weight-bold);
-  line-height: 1.25;
-}
-
-.tasks-page .tasks-subtitle {
-  color: var(--muted);
-  font-family: var(--font-body);
-  font-size: var(--font-size-base);
-}
-
-.tasks-page .tasks-add-trigger {
-  width: 100%;
-}
-
-.tasks-page .tasks-btn-icon {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
 }
 
 /* Summary stats card */
@@ -374,8 +369,6 @@
 }
 
 .tasks-page .tasks-control-select:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
   border-radius: var(--radius-xs);
 }
 
@@ -515,11 +508,6 @@
 
 .tasks-page .task-complete-btn:hover:not(:disabled) {
   border-color: var(--primary);
-}
-
-.tasks-page .task-complete-btn:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
 }
 
 .tasks-page .task-complete-btn svg {
@@ -686,13 +674,12 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
-/* Empty state */
-.tasks-page .tasks-empty {
+/* Empty state (extends .empty-state from main.css) */
+.tasks-page .tasks-empty:not([hidden]) {
   display: grid;
   place-items: center;
   gap: var(--space-3);
-  padding: var(--space-10) var(--space-4);
-  text-align: center;
+  background-color: var(--surface);
 }
 
 .tasks-page .tasks-empty-title {

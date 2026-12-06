@@ -13,7 +13,6 @@ import { renderNavbar } from "./shared/navbar.js";
 import { getAll, add, update, remove } from "./shared/storage.js";
 import { STORAGE_KEYS, PRIORITIES, TASK_STATUSES } from "./shared/constants.js";
 import { validateTask } from "./shared/validators.js";
-import { buildTaskNotifications } from "./shared/task-notifications.js";
 
 // [Q37] Default task ordering: nearest due date first, then earlier creation time.
 const DEFAULT_SORT = "soonest";
@@ -98,6 +97,10 @@ const elements = {
   statProgressBar: document.getElementById("stat-progress-bar")
 };
 
+function getField(name) {
+  return elements.form.elements.namedItem(name);
+}
+
 function formatLabel(value) {
   if (typeof value !== "string" || value.length === 0) {
     return "";
@@ -141,7 +144,7 @@ function showFeedback(message, isError = false) {
   }, FEEDBACK_DURATION_MS);
 }
 
-// ---- Theme toggle (uses .dark class from variables.css) -------------------
+// ---- Theme toggle (uses .dark class on <html> from main.css & variables.css) ----
 
 function syncThemeUI() {
   const isDark = document.documentElement.classList.contains("dark");
@@ -276,9 +279,9 @@ function getCourseLookup() {
 }
 
 function fillSelects() {
-  const prioritySelect = elements.form.priority;
-  const statusSelect = elements.form.status;
-  const courseSelect = elements.form.courseId;
+  const prioritySelect = getField("priority");
+  const statusSelect = getField("status");
+  const courseSelect = getField("courseId");
 
   prioritySelect.replaceChildren();
   PRIORITIES.forEach((priority) => {
@@ -341,7 +344,7 @@ function fillCourseSelect(courseSelect, preservedCourseId = "") {
 }
 
 function clearFieldError(field) {
-  const input = elements.form[field];
+  const input = getField(field);
   const errorEl = document.getElementById(`error-${field}`);
   if (input) {
     input.classList.remove("input-error");
@@ -359,7 +362,7 @@ function clearErrors() {
 
 function showErrors(errors) {
   Object.entries(errors).forEach(([field, message]) => {
-    const input = elements.form[field];
+    const input = getField(field);
     const errorEl = document.getElementById(`error-${field}`);
     if (input) {
       input.classList.add("input-error");
@@ -373,12 +376,12 @@ function showErrors(errors) {
 
 function readForm() {
   return {
-    title: elements.form.title.value.trim(),
-    dueDate: elements.form.dueDate.value,
-    priority: elements.form.priority.value,
-    status: elements.form.status.value,
+    title: getField("title").value.trim(),
+    dueDate: getField("dueDate").value,
+    priority: getField("priority").value,
+    status: getField("status").value,
     // [Q38] Empty string represents no linked course.
-    courseId: elements.form.courseId.value
+    courseId: getField("courseId").value
   };
 }
 
@@ -390,10 +393,10 @@ function resetForm() {
   clearErrors();
 
   if (PRIORITIES.includes("medium")) {
-    elements.form.priority.value = "medium";
+    getField("priority").value = "medium";
   }
   if (TASK_STATUSES.includes("pending")) {
-    elements.form.status.value = "pending";
+    getField("status").value = "pending";
   }
 
   elements.modalTitle.textContent = "Add a new task";
@@ -404,13 +407,13 @@ function resetForm() {
 function openModal(trigger = null, preservedCourseId = "") {
   state.lastTrigger = trigger;
   setNotificationPanelOpen(false);
-  fillCourseSelect(elements.form.courseId, preservedCourseId);
+  fillCourseSelect(getField("courseId"), preservedCourseId);
   if (preservedCourseId) {
-    elements.form.courseId.value = preservedCourseId;
+    getField("courseId").value = preservedCourseId;
   }
   elements.modal.hidden = false;
   document.body.classList.add("no-scroll");
-  elements.form.title.focus();
+  getField("title").focus();
 }
 
 function closeModal() {
@@ -482,64 +485,8 @@ function getFilteredAndSortedTasks(allTasks, courseLookup) {
       return false;
     }
 
-<<<<<<< Updated upstream
-    state.lastTrigger = null;
-}
-
-/* =========================================================
-   12. TASK STATISTICS
-========================================================= */
-
-function updateSummary(tasks) {
-    const total = tasks.length;
-
-    const completed = tasks.filter(
-        task => task.status === "completed"
-    ).length;
-
-    const pending = total - completed;
-
-    const percentage = total === 0
-        ? 0
-        : Math.round((completed / total) * 100);
-
-    elements.totalStat.textContent = total;
-    elements.completedStat.textContent = completed;
-    elements.pendingStat.textContent = pending;
-    elements.percentStat.textContent = `${percentage}%`;
-
-    elements.progressBar.style.width = `${percentage}%`;
-
-    elements.progressTrack.setAttribute(
-        "aria-valuenow",
-        percentage
-    );
-}
-
-/* =========================================================
-   13. NOTIFICATIONS
-========================================================= */
-
-function renderNotifications(tasks) {
-    const notifications = buildTaskNotifications(tasks);
-
-    elements.notificationDot.hidden =
-        notifications.length === 0;
-
-    elements.notificationList.replaceChildren();
-
-    if (notifications.length === 0) {
-        const message = document.createElement("p");
-
-        message.textContent = "No upcoming or overdue tasks.";
-
-        elements.notificationList.append(message);
-
-        return;
-=======
     if (!query) {
       return true;
->>>>>>> Stashed changes
     }
 
     const titleText = (task.title || "").toLowerCase();
@@ -752,10 +699,10 @@ function startEdit(id, triggerBtn) {
   const preservedCourseId = task.courseId || "";
 
   state.editingId = id;
-  elements.form.title.value = task.title || "";
-  elements.form.dueDate.value = task.dueDate || "";
-  elements.form.priority.value = PRIORITIES.includes(task.priority) ? task.priority : "medium";
-  elements.form.status.value = TASK_STATUSES.includes(task.status) ? task.status : "pending";
+  getField("title").value = task.title || "";
+  getField("dueDate").value = task.dueDate || "";
+  getField("priority").value = PRIORITIES.includes(task.priority) ? task.priority : "medium";
+  getField("status").value = TASK_STATUSES.includes(task.status) ? task.status : "pending";
 
   elements.modalTitle.textContent = "Edit task";
   elements.modalSubtitle.textContent = "Update the task details and save your changes.";
@@ -798,8 +745,8 @@ function handleFormSubmit(event) {
   if (!result.isValid) {
     showErrors(result.errors);
     const firstInvalidField = Object.keys(result.errors)[0];
-    if (firstInvalidField && elements.form[firstInvalidField]) {
-      elements.form[firstInvalidField].focus();
+    if (firstInvalidField && getField(firstInvalidField)) {
+      getField(firstInvalidField).focus();
     }
     return;
   }
@@ -831,7 +778,7 @@ function handleFieldLiveValidation(event) {
   const field = event.target.name;
   if (!field) return;
 
-  const input = elements.form[field];
+  const input = getField(field);
   if (!input || !input.classList.contains("input-error")) {
     return;
   }
