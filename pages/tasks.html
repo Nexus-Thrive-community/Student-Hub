@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,79 +21,46 @@
 
   <script type="module" src="../js/tasks.js"></script>
 </head>
-
 <body class="tasks-page">
-
   <div class="app-shell">
-
     <aside class="sidebar" id="navbar"></aside>
 
-    <div class="tasks-workspace">
-
-      <!-- TOP NAVIGATION -->
+    <div class="app-main">
       <header class="topbar">
-
         <div class="tasks-topbar-title">
-          <p class="tasks-topbar-eyebrow">Student Workspace</p>
-          <p class="tasks-topbar-heading">My Tasks</p>
+          <p class="eyebrow">Student workspace</p>
+          <h2 class="topbar-title">My Tasks</h2>
         </div>
 
-        <div class="tasks-topbar-actions">
-
-          <!-- DARK MODE -->
+        <div class="topbar-actions">
           <button
             type="button"
             id="theme-toggle"
-            class="icon-button tasks-topbar-icon-btn"
+            class="icon-button"
             aria-label="Switch to dark theme"
             aria-pressed="false"
-            title="Toggle theme"
+            title="Switch to dark theme"
           >
-            <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round"
-              aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-            </svg>
-
-            <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round"
-              aria-hidden="true" hidden>
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2"></path>
-              <path d="M12 20v2"></path>
-              <path d="m4.93 4.93 1.41 1.41"></path>
-              <path d="m17.66 17.66 1.41 1.41"></path>
-              <path d="M2 12h2"></path>
-              <path d="M20 12h2"></path>
-              <path d="m6.34 17.66-1.41 1.41"></path>
-              <path d="m19.07 4.93-1.41 1.41"></path>
             </svg>
           </button>
 
-          <!-- NOTIFICATIONS -->
           <div class="tasks-notification-wrap">
-
             <button
               type="button"
               id="notification-toggle"
-              class="icon-button tasks-topbar-icon-btn tasks-notification-btn"
+              class="icon-button tasks-notification-btn"
               aria-label="Notifications"
               aria-expanded="false"
               aria-controls="notification-panel"
               title="Notifications"
             >
-              <svg viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
                 <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
               </svg>
-
-              <span id="notification-dot"
-                class="tasks-notification-dot" hidden></span>
+              <span id="notification-dot" class="tasks-notification-dot" hidden></span>
             </button>
 
             <section
@@ -103,13 +69,10 @@
               aria-label="Task deadline notifications"
               hidden
             >
-
               <div class="tasks-notification-header">
-
                 <div>
                   <h2 class="tasks-notification-title">Notifications</h2>
-                  <p id="notification-subtitle"
-                    class="tasks-notification-subtitle">
+                  <p class="tasks-notification-subtitle">
                     Upcoming &amp; overdue deadlines
                   </p>
                 </div>
@@ -120,25 +83,17 @@
                   class="icon-button tasks-notification-close"
                   aria-label="Close notifications"
                 >
-                  <svg viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round"
-                    aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <line x1="18" y1="6" x2="6" y2="18"></line>
                     <line x1="6" y1="6" x2="18" y2="18"></line>
                   </svg>
                 </button>
-
               </div>
 
-              <div id="notification-list"
-                class="tasks-notification-list"></div>
-
+              <div id="notification-list" class="tasks-notification-list"></div>
             </section>
-
           </div>
 
-          <!-- MOBILE MENU -->
           <button
             type="button"
             class="btn btn-secondary btn-sm tasks-mobile-menu"
@@ -149,63 +104,37 @@
           >
             Menu
           </button>
-
         </div>
       </header>
 
-      <!-- MAIN CONTENT -->
-      <main class="page page-content">
-
+      <main class="page">
         <div class="container tasks-container">
-
-          <!-- PAGE INTRODUCTION -->
-          <section class="tasks-hero"
-            aria-labelledby="tasks-page-heading">
-
+          <!-- Page Header -->
+          <section class="tasks-hero" aria-labelledby="tasks-page-heading">
             <div class="tasks-hero-copy">
-
-              <p class="tasks-eyebrow">Plan with clarity</p>
-
-              <h1 id="tasks-page-heading" class="tasks-title">
-                My Tasks
-              </h1>
-
+              <h1 id="tasks-page-heading" class="tasks-title">Task Manager</h1>
               <p class="tasks-subtitle">
-                Organize assignments, priorities, and deadlines
-                in one focused view.
+                Organize assignments, priorities, and deadlines in one focused view.
               </p>
-
             </div>
 
-            <button
-              type="button"
-              id="open-task-modal"
-              class="btn btn-primary tasks-add-trigger"
-            >
-              <svg class="tasks-btn-icon" viewBox="0 0 24 24"
-                fill="none" stroke="currentColor"
-                stroke-width="2.2" stroke-linecap="round"
-                stroke-linejoin="round" aria-hidden="true">
+            <button type="button" id="open-task-modal" class="btn btn-primary tasks-add-trigger">
+              <svg class="tasks-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="12" y1="5" x2="12" y2="19"></line>
                 <line x1="5" y1="12" x2="19" y2="12"></line>
               </svg>
-
               <span>Add task</span>
             </button>
-
           </section>
 
-          <!-- TASK STATISTICS -->
-          <section class="card tasks-summary"
-            aria-label="Task summary">
+          <!-- Status Feedback Banner -->
+          <div id="task-feedback" class="tasks-feedback" role="status" aria-live="polite" hidden></div>
 
+          <!-- Summary Stats Card -->
+          <section class="card tasks-summary" aria-label="Task summary">
             <div class="tasks-stat">
-
-              <span class="tasks-stat-icon tasks-stat-icon--total"
-                aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
+              <span class="tasks-stat-icon tasks-stat-icon--total" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="m3 17 2 2 4-4"></path>
                   <path d="m3 7 2 2 4-4"></path>
                   <path d="M13 6h8"></path>
@@ -213,61 +142,42 @@
                   <path d="M13 18h8"></path>
                 </svg>
               </span>
-
               <div class="tasks-stat-copy">
                 <span id="stat-total" class="tasks-stat-value">0</span>
                 <span class="tasks-stat-label">Total tasks</span>
               </div>
-
             </div>
 
             <div class="tasks-stat">
-
-              <span class="tasks-stat-icon tasks-stat-icon--completed"
-                aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2.2"
-                  stroke-linecap="round" stroke-linejoin="round">
+              <span class="tasks-stat-icon tasks-stat-icon--completed" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="20 6 9 17 4 12"></polyline>
                 </svg>
               </span>
-
               <div class="tasks-stat-copy">
-                <span id="stat-completed"
-                  class="tasks-stat-value">0</span>
+                <span id="stat-completed" class="tasks-stat-value">0</span>
                 <span class="tasks-stat-label">Completed</span>
               </div>
-
             </div>
 
             <div class="tasks-stat">
-
-              <span class="tasks-stat-icon tasks-stat-icon--pending"
-                aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
+              <span class="tasks-stat-icon tasks-stat-icon--pending" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="9"></circle>
                   <polyline points="12 7 12 12 15 14"></polyline>
                 </svg>
               </span>
-
               <div class="tasks-stat-copy">
-                <span id="stat-pending"
-                  class="tasks-stat-value">0</span>
+                <span id="stat-pending" class="tasks-stat-value">0</span>
                 <span class="tasks-stat-label">Still to do</span>
               </div>
-
             </div>
 
             <div class="tasks-stat tasks-stat--progress">
-
               <div class="tasks-progress-header">
                 <span class="tasks-progress-label">Completion</span>
-                <span id="stat-percent"
-                  class="tasks-progress-percent">0%</span>
+                <span id="stat-percent" class="tasks-progress-percent">0%</span>
               </div>
-
               <div
                 class="tasks-progress-track"
                 role="progressbar"
@@ -277,66 +187,41 @@
                 aria-valuenow="0"
                 id="stat-progress-track"
               >
-                <div id="stat-progress-bar"
-                  class="tasks-progress-fill"></div>
+                <div id="stat-progress-bar" class="tasks-progress-fill"></div>
               </div>
-
             </div>
-
           </section>
 
-          <!-- FILTERS AND SORTING -->
-          <section class="card tasks-toolbar"
-            aria-label="Filter and sort tasks">
-
+          <!-- Filter, Sort & View Controls -->
+          <section class="card tasks-toolbar" aria-label="Filter and sort tasks">
             <div class="tasks-controls">
-
               <label class="tasks-control-pill" for="filter-status">
                 <span class="tasks-control-name">Status</span>
-
-                <select id="filter-status"
-                  class="tasks-control-select">
+                <select id="filter-status" class="tasks-control-select">
                   <option value="all">All</option>
                 </select>
               </label>
 
               <label class="tasks-control-pill" for="filter-priority">
                 <span class="tasks-control-name">Priority</span>
-
-                <select id="filter-priority"
-                  class="tasks-control-select">
+                <select id="filter-priority" class="tasks-control-select">
                   <option value="all">All</option>
                 </select>
               </label>
 
               <label class="tasks-control-pill" for="sort-tasks">
                 <span class="tasks-control-name">Sort by</span>
-
-                <select id="sort-tasks"
-                  class="tasks-control-select">
+                <select id="sort-tasks" class="tasks-control-select">
                   <option value="soonest">Deadline: soonest</option>
                   <option value="latest">Deadline: latest</option>
                   <option value="priority">Priority: highest</option>
                 </select>
               </label>
-
             </div>
 
-            <!-- LIST AND CARD VIEW -->
-            <div class="tasks-view-toggle"
-              role="group" aria-label="Task layout view">
-
-              <button
-                type="button"
-                id="view-list"
-                class="tasks-view-btn"
-                data-view="list"
-                aria-pressed="false"
-              >
-                <svg viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round"
-                  aria-hidden="true">
+            <div class="tasks-view-toggle" role="group" aria-label="Task layout view">
+              <button type="button" id="view-list" class="tasks-view-btn" data-view="list" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <line x1="8" y1="6" x2="21" y2="6"></line>
                   <line x1="8" y1="12" x2="21" y2="12"></line>
                   <line x1="8" y1="18" x2="21" y2="18"></line>
@@ -344,45 +229,27 @@
                   <line x1="3" y1="12" x2="3.01" y2="12"></line>
                   <line x1="3" y1="18" x2="3.01" y2="18"></line>
                 </svg>
-
                 <span>List</span>
               </button>
 
-              <button
-                type="button"
-                id="view-cards"
-                class="tasks-view-btn is-active"
-                data-view="cards"
-                aria-pressed="true"
-              >
-                <svg viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round"
-                  aria-hidden="true">
+              <button type="button" id="view-cards" class="tasks-view-btn is-active" data-view="cards" aria-pressed="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect width="7" height="7" x="3" y="3" rx="1"></rect>
                   <rect width="7" height="7" x="14" y="3" rx="1"></rect>
                   <rect width="7" height="7" x="14" y="14" rx="1"></rect>
                   <rect width="7" height="7" x="3" y="14" rx="1"></rect>
                 </svg>
-
                 <span>Cards</span>
               </button>
-
             </div>
-
           </section>
 
-          <!-- SEARCH -->
+          <!-- Search Bar -->
           <div class="card tasks-search">
-
-            <svg class="tasks-search-icon" viewBox="0 0 24 24"
-              fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round"
-              aria-hidden="true">
+            <svg class="tasks-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-
             <input
               type="search"
               id="task-search"
@@ -390,54 +257,34 @@
               placeholder="Search tasks by title or course..."
               aria-label="Search tasks"
             >
-
           </div>
 
-          <!-- TASK LIST -->
-          <section class="task-list-section"
-            aria-label="Task list">
-
+          <!-- Task List -->
+          <section class="task-list-section" aria-label="Task list">
             <div class="tasks-list-header">
-
-              <h2 class="tasks-list-title">All tasks</h2>
-
-              <p id="task-visible-count"
-                class="tasks-list-count"
-                aria-live="polite">
-                0 tasks
-              </p>
-
+              <h2 class="tasks-list-title">Your Tasks</h2>
+              <p id="task-visible-count" class="tasks-list-count">0 tasks</p>
             </div>
 
-            <div id="task-empty"
-              class="card tasks-empty"
-              hidden>
-
-              <p class="tasks-empty-title">No tasks yet</p>
-
-              <p id="task-empty-message"
-                class="tasks-empty-text">
+            <div id="task-empty" class="card tasks-empty" hidden>
+              <p id="task-empty-title" class="tasks-empty-title">No tasks yet</p>
+              <p id="task-empty-message" class="tasks-empty-text">
                 No tasks yet. Click “Add task” to create your first task.
               </p>
-
+              <button type="button" id="empty-add-task" class="btn btn-primary btn-sm">
+                Add task
+              </button>
             </div>
 
-            <ul id="task-list"
-              class="tasks-grid"
-              role="list">
-            </ul>
-
+            <ul id="task-list" class="tasks-grid" role="list"></ul>
           </section>
-
         </div>
       </main>
-
     </div>
   </div>
 
-  <!-- ADD / EDIT TASK MODAL -->
+  <!-- Add / Edit Task Modal -->
   <div id="task-modal" class="tasks-modal" hidden>
-
     <div class="tasks-modal-backdrop" data-modal-close></div>
 
     <div
@@ -446,14 +293,9 @@
       aria-modal="true"
       aria-labelledby="task-modal-title"
     >
-
       <div class="tasks-modal-header">
-
         <div>
-          <h2 id="task-modal-title" class="card-title">
-            Add a new task
-          </h2>
-
+          <h2 id="task-modal-title" class="card-title">Add a new task</h2>
           <p id="task-modal-subtitle" class="card-subtitle">
             Keep the details concise and actionable.
           </p>
@@ -466,168 +308,64 @@
           data-modal-close
           aria-label="Close task form"
         >
-          <svg viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round"
-            aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
         </button>
-
       </div>
 
-      <!-- TASK FORM -->
       <form id="task-form" class="task-form" novalidate>
-
-        <!-- TASK TITLE -->
         <div class="form-group">
-
-          <label class="form-label" for="task-title">
-            Task title
-          </label>
-
+          <label class="form-label" for="task-title">Task title</label>
           <input
             id="task-title"
             name="title"
             type="text"
             class="form-input"
-            required
-            aria-describedby="error-title"
             placeholder="e.g. Complete literature review"
             autocomplete="off"
           >
-
-          <span class="error-message"
-            id="error-title"
-            role="alert">
-          </span>
-
+          <span class="error-message" id="error-title" role="alert"></span>
         </div>
 
-        <!-- COURSE AND DUE DATE -->
         <div class="tasks-form-row">
-
           <div class="form-group">
-
-            <label class="form-label" for="task-courseId">
-              Course
-            </label>
-
-            <select
-              id="task-courseId"
-              name="courseId"
-              class="form-select"
-              aria-describedby="course-hint error-courseId"
-            ></select>
-
-            <span id="course-hint"
-              class="tasks-field-hint"
-              hidden>
+            <label class="form-label" for="task-courseId">Course</label>
+            <select id="task-courseId" name="courseId" class="form-select"></select>
+            <span id="course-hint" class="tasks-field-hint" hidden>
               Add courses on the Courses page.
             </span>
-
-            <span class="error-message"
-              id="error-courseId"
-              role="alert">
-            </span>
-
+            <span class="error-message" id="error-courseId" role="alert"></span>
           </div>
 
           <div class="form-group">
-
-            <label class="form-label" for="task-dueDate">
-              Due date
-            </label>
-
-            <input
-              id="task-dueDate"
-              name="dueDate"
-              type="date"
-              class="form-input"
-              required
-              aria-describedby="error-dueDate"
-            >
-
-            <span class="error-message"
-              id="error-dueDate"
-              role="alert">
-            </span>
-
+            <label class="form-label" for="task-dueDate">Due date</label>
+            <input id="task-dueDate" name="dueDate" type="date" class="form-input">
+            <span class="error-message" id="error-dueDate" role="alert"></span>
           </div>
-
         </div>
 
-        <!-- PRIORITY AND STATUS -->
         <div class="tasks-form-row">
-
           <div class="form-group">
-
-            <label class="form-label" for="task-priority">
-              Priority
-            </label>
-
-            <select
-              id="task-priority"
-              name="priority"
-              class="form-select"
-              aria-describedby="error-priority"
-            ></select>
-
-            <span class="error-message"
-              id="error-priority"
-              role="alert">
-            </span>
-
+            <label class="form-label" for="task-priority">Priority</label>
+            <select id="task-priority" name="priority" class="form-select"></select>
+            <span class="error-message" id="error-priority" role="alert"></span>
           </div>
 
           <div class="form-group">
-
-            <label class="form-label" for="task-status">
-              Status
-            </label>
-
-            <select
-              id="task-status"
-              name="status"
-              class="form-select"
-              aria-describedby="error-status"
-            ></select>
-
-            <span class="error-message"
-              id="error-status"
-              role="alert">
-            </span>
-
+            <label class="form-label" for="task-status">Status</label>
+            <select id="task-status" name="status" class="form-select"></select>
+            <span class="error-message" id="error-status" role="alert"></span>
           </div>
-
         </div>
 
-        <!-- FORM ACTIONS -->
         <div class="form-actions tasks-modal-actions">
-
-          <button
-            type="button"
-            id="task-cancel"
-            class="btn btn-secondary"
-          >
-            Cancel
-          </button>
-
-          <button
-            type="submit"
-            id="task-submit"
-            class="btn btn-primary"
-          >
-            Add task
-          </button>
-
+          <button type="button" id="task-cancel" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="task-submit" class="btn btn-primary">Add task</button>
         </div>
-
       </form>
-
     </div>
   </div>
-
 </body>
 </html>
