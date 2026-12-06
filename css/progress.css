@@ -231,7 +231,7 @@
 .progress-page .page-header h2 {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(24px, 3vw, 32px);
+  font-size: var(--font-size-xl);
   font-weight: var(--font-weight-extrabold);
   color: var(--text);
 }
