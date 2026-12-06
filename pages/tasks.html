@@ -23,13 +23,14 @@
 </head>
 <body class="tasks-page">
   <div class="app-shell">
+    <!-- Shared responsive sidebar (desktop collapsible sidebar + mobile drawer/bottom-nav via navbar.js) -->
     <aside class="sidebar" id="navbar"></aside>
 
     <div class="app-main">
       <header class="topbar">
         <div class="tasks-topbar-title">
           <p class="eyebrow">Student workspace</p>
-          <h2 class="topbar-title">My Tasks</h2>
+          <span class="topbar-title">My Tasks</span>
         </div>
 
         <div class="topbar-actions">
@@ -71,7 +72,7 @@
             >
               <div class="tasks-notification-header">
                 <div>
-                  <h2 class="tasks-notification-title">Notifications</h2>
+                  <span class="tasks-notification-title">Notifications</span>
                   <p class="tasks-notification-subtitle">
                     Upcoming &amp; overdue deadlines
                   </p>
@@ -96,13 +97,18 @@
 
           <button
             type="button"
-            class="btn btn-secondary btn-sm tasks-mobile-menu"
+            class="icon-button tasks-mobile-menu"
             data-nav-toggle
             aria-expanded="false"
             aria-controls="navbar"
             aria-label="Open navigation menu"
+            title="Open menu"
           >
-            Menu
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" x2="20" y1="12" y2="12"></line>
+              <line x1="4" x2="20" y1="6" y2="6"></line>
+              <line x1="4" x2="20" y1="18" y2="18"></line>
+            </svg>
           </button>
         </div>
       </header>
@@ -110,10 +116,10 @@
       <main class="page">
         <div class="container tasks-container">
           <!-- Page Header -->
-          <section class="tasks-hero" aria-labelledby="tasks-page-heading">
+          <section class="page-header tasks-hero" aria-labelledby="tasks-page-heading">
             <div class="tasks-hero-copy">
-              <h1 id="tasks-page-heading" class="tasks-title">Task Manager</h1>
-              <p class="tasks-subtitle">
+              <h1 id="tasks-page-heading">Task Manager</h1>
+              <p>
                 Organize assignments, priorities, and deadlines in one focused view.
               </p>
             </div>
@@ -266,7 +272,7 @@
               <p id="task-visible-count" class="tasks-list-count">0 tasks</p>
             </div>
 
-            <div id="task-empty" class="card tasks-empty" hidden>
+            <div id="task-empty" class="empty-state tasks-empty" hidden>
               <p id="task-empty-title" class="tasks-empty-title">No tasks yet</p>
               <p id="task-empty-message" class="tasks-empty-text">
                 No tasks yet. Click “Add task” to create your first task.
@@ -276,7 +282,7 @@
               </button>
             </div>
 
-            <ul id="task-list" class="tasks-grid" role="list"></ul>
+            <ul id="task-list" class="tasks-grid"></ul>
           </section>
         </div>
       </main>
