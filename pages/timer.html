@@ -29,11 +29,11 @@
             <h1 class="topbar-title">Focus Timer</h1>
           </div>
 
-          <div class="topbar-actions">
+          <div class="topbar-actions timer-topbar-actions">
             <button
               type="button"
               id="theme-toggle"
-              class="icon-button"
+              class="icon-button timer-topbar-icon-btn"
               aria-label="Switch to dark theme"
               aria-pressed="false"
               title="Toggle theme"
@@ -65,7 +65,7 @@
               <button
                 type="button"
                 id="notification-toggle"
-                class="icon-button"
+                class="icon-button timer-topbar-icon-btn"
                 aria-label="Notifications"
                 aria-expanded="false"
                 aria-controls="notification-panel"
@@ -81,53 +81,49 @@
 
                 <span id="notification-dot" hidden></span>
               </button>
-<section
+              <section
                 id="notification-panel"
-                class="card"
+                class="timer-notification-panel"
                 aria-label="Notifications"
                 hidden
               >
-                <div>
-                  <h2>Notifications</h2>
-                  <p id="notification-subtitle">Focus &amp; deadline updates</p>
+                <div class="timer-notification-header">
+                  <div>
+                    <h2 class="card-title">Notifications</h2>
+                    <p class="timer-notification-subtitle" id="notification-subtitle">
+                      Focus &amp; deadline updates
+                    </p>
                   </div>
-                <button
-                  type="button"
-                  id="notification-close"
-                  class="icon-button"
-                  aria-label="Close notifications"
-                >
-                  <svg viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round"
-                    aria-hidden="true">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                  </svg>
-                </button>
-                <div id="notification-list"></div>
+                  <button
+                    type="button"
+                    id="notification-close"
+                    class="icon-button timer-notification-close"
+                    aria-label="Close notifications"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round"
+                      aria-hidden="true">
+                      <line x1="18" y1="6" x2="6" y2="18"></line>
+                      <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                  </button>
+                </div>
+                <div class="timer-notification-list" id="notification-list"></div>
               </section>
             </div>
 
-            <button
-              type="button"
-              class="btn btn-secondary btn-sm"
-              data-nav-toggle
-              aria-expanded="false"
-              aria-controls="navbar"
-              aria-label="Open navigation menu"
-            >
-              Menu
-            </button>
           </div>
         </header>
 
         <main class="page">
           <div class="container">
-            <header class="page-header">
+            <section class="page-header">
               <h2>Make time for focused work</h2>
-              <p>Work in a focused block, then take a restorative break.</p>
-            </header>
+              <p class="page-description">
+                Work in a focused block, then take a restorative break.
+              </p>
+            </section>
 
             <div class="timer-layout">
               <section class="card timer-card" aria-labelledby="timer-heading">
@@ -162,7 +158,7 @@
                   Ready when you are.
                 </p>
               </section>
-<section class="card timer-settings" aria-labelledby="settings-heading">
+              <section class="card timer-settings" aria-labelledby="settings-heading">
                 <div class="card-header">
                   <div>
                     <h2 class="card-title" id="settings-heading">Session lengths</h2>
@@ -175,7 +171,7 @@
                     <div class="timer-input-wrap">
                       <input class="form-input" id="focus-minutes" name="focus" type="number" min="1" max="180" step="1" required>
                       <span aria-hidden="true">min</span>
-              </div>
+                    </div>
                   </div>
                   <div class="form-group">
                     <label class="form-label" for="short-break-minutes">Short break</label>
@@ -191,7 +187,11 @@
                       <span aria-hidden="true">min</span>
                     </div>
                   </div>
-                  <button class="btn btn-secondary timer-save-settings" type="submit">Save durations</button>
+                  <div class="form-actions">
+                    <button class="btn btn-secondary timer-save-settings" type="submit">
+                      Save durations
+                    </button>
+                  </div>
                 </form>
                 <p class="timer-hint">Durations can be set from 1 to 180 minutes.</p>
               </section>

@@ -1,26 +1,83 @@
-.timer-page .timer-menu-button {
-  display: grid;
-  place-items: center;
-  width: var(--button-height);
-  height: var(--button-height);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background-color: var(--surface);
-  color: var(--text);
+.timer-page [hidden] {
+  display: none !important;
 }
 
-.timer-menu-button svg {
+.timer-page .timer-topbar-actions {
+  gap: var(--space-3);
+}
+
+.timer-page .timer-topbar-icon-btn {
+  position: relative;
+  width: 42px;
+  height: 42px;
+}
+
+.timer-page .timer-topbar-icon-btn svg {
   width: 20px;
   height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-width: 2;
+}
+
+.timer-notification-wrap {
+  position: relative;
+}
+
+.timer-notification-panel {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + var(--space-3));
+  right: 0;
+  width: min(360px, calc(100vw - var(--space-10)));
+  max-height: 420px;
+  overflow-y: auto;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.timer-notification-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.timer-notification-subtitle {
+  margin-top: var(--space-1);
+  color: var(--muted);
+  font-size: var(--font-size-md);
+}
+
+.timer-notification-close {
+  flex: 0 0 auto;
+  width: calc(var(--button-height) - var(--space-2));
+  height: calc(var(--button-height) - var(--space-2));
+  border: 0;
+  background: transparent;
+}
+
+.timer-notification-close svg {
+  width: 20px;
+  height: 20px;
+}
+
+.timer-notification-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+}
+
+.timer-page .page-description {
+  color: var(--muted);
 }
 
 .timer-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(16rem, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: var(--space-4);
 }
@@ -30,7 +87,7 @@
   flex-direction: column;
   align-items: center;
   min-width: 0;
-  padding: clamp(var(--space-4), 5vw, var(--space-8));
+  padding: clamp(var(--space-4), 4vw, var(--space-6));
   text-align: center;
 }
 
@@ -74,10 +131,11 @@
 }
 
 .timer-countdown {
+  max-width: 100%;
   margin-block: var(--space-2) var(--space-6);
   color: var(--text);
   font-family: var(--font-heading);
-  font-size: clamp(var(--font-size-display), 14vw, calc(var(--font-size-display) * 2.5));
+  font-size: clamp(var(--font-size-display), 7vw, calc(var(--font-size-display) * 2.25));
   font-weight: var(--font-weight-extrabold);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.04em;
@@ -101,12 +159,14 @@
   color: var(--muted);
 }
 
-.timer-settings {
+.timer-settings,
+.timer-history {
   min-width: 0;
+  padding: var(--space-6);
 }
 
-.timer-settings-form {
-  gap: var(--space-3);
+.timer-settings-form .form-actions {
+  margin-top: var(--space-4);
 }
 
 .timer-input-wrap {
@@ -120,23 +180,15 @@
 }
 
 .timer-input-wrap span {
+  flex: 0 0 auto;
   color: var(--muted);
   font-size: var(--font-size-md);
-}
-
-.timer-save-settings {
-  width: 100%;
-  margin-top: var(--space-2);
 }
 
 .timer-hint {
   margin-top: var(--space-3);
   color: var(--muted);
   font-size: var(--font-size-md);
-}
-
-.timer-history {
-  grid-column: 1 / -1;
 }
 
 .timer-session-count {
@@ -170,6 +222,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
+  min-width: 0;
   padding: var(--space-3) var(--space-4);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
@@ -177,8 +230,10 @@
 }
 
 .timer-session-duration {
+  min-width: 0;
   color: var(--text);
   font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
 }
 
 .timer-session-date {
@@ -187,18 +242,25 @@
   font-size: var(--font-size-md);
 }
 
-.timer-page :is(.timer-menu-button, .timer-mode):focus-visible {
+.timer-page .timer-mode:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
-@media (max-width: 767px) {
+@media (min-width: 1024px) {
   .timer-layout {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   }
 
   .timer-history {
-    grid-column: auto;
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .timer-settings,
+  .timer-history {
+    padding: var(--space-4);
   }
 }
 
